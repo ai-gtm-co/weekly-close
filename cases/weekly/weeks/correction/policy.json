@@ -1,0 +1,31 @@
+{
+  "schema": "weekly-cut/2",
+  "scope": "north",
+  "edition": "nov-20-b",
+  "follows": "nov-20",
+  "restates": "nov-20",
+  "reason": "corrected-amount",
+  "previous": "2026-11-13T18:00:00Z",
+  "current": "2026-11-20T18:00:00Z",
+  "start": "2026-10-01",
+  "end": "2026-12-31",
+  "owner": "sales-ops",
+  "due": "2026-11-23T17:00:00Z",
+  "source": "pipeline",
+  "revision": "book-3",
+  "stages": [
+    "discovery",
+    "qualified",
+    "won",
+    "lost"
+  ],
+  "old": [
+    "qualified",
+    "discovery"
+  ],
+  "new": [
+    "qualified",
+    "discovery"
+  ],
+  "synthetic": true
+}

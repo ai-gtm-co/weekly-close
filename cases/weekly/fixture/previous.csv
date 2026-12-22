@@ -1,0 +1,3 @@
+deal_id,stage,amount_minor,currency,close_date
+D17,qualified,1200000,USD,2026-12-10
+D42,discovery,300000,USD,2026-12-15

@@ -1,0 +1,40 @@
+{
+  "schema": "close-control/1",
+  "scope": "north",
+  "edition": "nov-20-b",
+  "steward": "finance",
+  "previous": {
+    "at": "2026-11-13T18:00:00Z",
+    "ids": [
+      "Q-9",
+      "Q-11",
+      "Q-15",
+      "E-7"
+    ],
+    "complete": true,
+    "pages_expected": 1,
+    "pages_received": 1
+  },
+  "current": {
+    "at": "2026-11-20T18:00:00Z",
+    "ids": [
+      "Q-9",
+      "Q-11",
+      "Q-15",
+      "E-7"
+    ],
+    "complete": true,
+    "pages_expected": 1,
+    "pages_received": 1
+  },
+  "events": [],
+  "decisions": [
+    {
+      "issue": "gap-45769365c4fa5e5f",
+      "action": "resolve",
+      "reviewer": "finance",
+      "owner": "territory-ops",
+      "proof": "verified-exit-219"
+    }
+  ]
+}

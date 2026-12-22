@@ -1,0 +1,53 @@
+{
+  "case_id": "weekly-definition-change-v1",
+  "synthetic": true,
+  "currency": "USD",
+  "minor_units_per_dollar": 100,
+  "close_date_inclusive": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "snapshot_timezone": "UTC",
+  "known_stages": [
+    "discovery",
+    "qualified",
+    "won",
+    "lost"
+  ],
+  "rules": {
+    "old": {
+      "include": [
+        "qualified"
+      ]
+    },
+    "new": {
+      "include": [
+        "qualified",
+        "discovery"
+      ]
+    }
+  },
+  "inputs": {
+    "previous": {
+      "file": "previous.csv",
+      "as_of": "2026-11-06T18:00:00Z",
+      "scope": "all_stages",
+      "complete": true,
+      "source_rows": 2
+    },
+    "current": {
+      "file": "current.csv",
+      "as_of": "2026-11-13T18:00:00Z",
+      "scope": "all_stages",
+      "complete": true,
+      "source_rows": 2
+    },
+    "invalid_previous": {
+      "file": "filtered-previous.csv",
+      "as_of": "2026-11-06T18:00:00Z",
+      "scope": "qualified_only",
+      "complete": false,
+      "source_rows": 2
+    }
+  }
+}

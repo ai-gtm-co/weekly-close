@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Weekly pipeline review",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "weekly-review/1"
+        },
+        "source": {
+          "const": "weekly-definition-change-v1"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "unit": {
+          "const": "USD-cent"
+        },
+        "authority": {
+          "const": "none"
+        },
+        "as_of": {
+          "type": "object",
+          "properties": {
+            "previous": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+            },
+            "current": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "previous",
+            "current"
+          ]
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "REVIEW"
+            },
+            "reason": {
+              "const": "DEFINITION_CHANGED"
+            },
+            "previous_old": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "previous_new": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "current_old": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "current_new": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000000
+            },
+            "movement_under_old": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "definition_effect_current": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "definition_effect_previous": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "movement_under_new": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "interaction": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "headline_change": {
+              "type": "integer",
+              "minimum": -2000000000000000,
+              "maximum": 2000000000000000
+            },
+            "primary_path_residual": {
+              "const": 0
+            },
+            "alternate_path_residual": {
+              "const": 0
+            },
+            "primary_path_details": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "deal_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+                  },
+                  "movement_under_old": {
+                    "type": "integer",
+                    "minimum": -2000000000000000,
+                    "maximum": 2000000000000000
+                  },
+                  "definition_effect_current": {
+                    "type": "integer",
+                    "minimum": -2000000000000000,
+                    "maximum": 2000000000000000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "deal_id",
+                  "movement_under_old",
+                  "definition_effect_current"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 100000
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason",
+            "previous_old",
+            "previous_new",
+            "current_old",
+            "current_new",
+            "movement_under_old",
+            "definition_effect_current",
+            "definition_effect_previous",
+            "movement_under_new",
+            "interaction",
+            "headline_change",
+            "primary_path_residual",
+            "alternate_path_residual",
+            "primary_path_details"
+          ]
+        },
+        "population": {
+          "const": "paired-all-stages"
+        },
+        "rule_stages": {
+          "type": "object",
+          "properties": {
+            "old": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+              },
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true
+            },
+            "new": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+              },
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "old",
+            "new"
+          ]
+        },
+        "period": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "deal_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+              },
+              "previous_old": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000000
+              },
+              "previous_new": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000000
+              },
+              "current_old": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000000
+              },
+              "current_new": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000000
+              },
+              "movement_under_old": {
+                "type": "integer",
+                "minimum": -2000000000000000,
+                "maximum": 2000000000000000
+              },
+              "definition_effect_current": {
+                "type": "integer",
+                "minimum": -2000000000000000,
+                "maximum": 2000000000000000
+              },
+              "definition_effect_previous": {
+                "type": "integer",
+                "minimum": -2000000000000000,
+                "maximum": 2000000000000000
+              },
+              "movement_under_new": {
+                "type": "integer",
+                "minimum": -2000000000000000,
+                "maximum": 2000000000000000
+              },
+              "interaction": {
+                "type": "integer",
+                "minimum": -2000000000000000,
+                "maximum": 2000000000000000
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "deal_id",
+              "previous_old",
+              "previous_new",
+              "current_old",
+              "current_new",
+              "movement_under_old",
+              "definition_effect_current",
+              "definition_effect_previous",
+              "movement_under_new",
+              "interaction"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100000
+        },
+        "control": {
+          "const": "sqlite-agrees"
+        },
+        "snapshot_hash": {
+          "type": "object",
+          "properties": {
+            "previous": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "current": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "previous",
+            "current"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "source",
+        "synthetic",
+        "unit",
+        "authority",
+        "as_of",
+        "result",
+        "population",
+        "rule_stages",
+        "period",
+        "rows",
+        "control",
+        "snapshot_hash"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "weekly-review/1"
+        },
+        "source": {
+          "const": "weekly-definition-change-v1"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "unit": {
+          "const": "USD-cent"
+        },
+        "authority": {
+          "const": "none"
+        },
+        "as_of": {
+          "type": "object",
+          "properties": {
+            "previous": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+            },
+            "current": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "previous",
+            "current"
+          ]
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "BLOCKED"
+            },
+            "reason": {
+              "const": "INCOMPARABLE_EXPORT_SCOPE"
+            },
+            "repair": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "decomposition": {
+              "const": null
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason",
+            "repair",
+            "decomposition"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "source",
+        "synthetic",
+        "unit",
+        "authority",
+        "as_of",
+        "result"
+      ]
+    }
+  ]
+}

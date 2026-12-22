@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Weekly close · Pipeline movement by currency</title>
+<style>
+:root{font:16px/1.45 "Segoe UI",Arial,sans-serif;--ink:#182f37;--muted:#48616c;--line:#cfdad9;--sea:#00685b;--soft:#e3f3ec;--hot:#974014;--m-state:180ms;--m-ease:ease-out;color:var(--ink);background:#f9faf7;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,p,h1,h2,h3,dl,dd,figure{margin:0}body{border-top:5px solid var(--sea)}
+main{width:min(1160px,92%);margin:auto;overflow-wrap:anywhere}
+h1{font-size:clamp(1.8rem,3.1vw,2.55rem);letter-spacing:-.04em;line-height:1.06;margin:.5rem 0 .3rem}
+h2{font-size:1.23rem;letter-spacing:-.025em}h3{font-size:1rem}
+header,.bar,.controls,.tools,.split{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
+header{padding:.85rem 0;border-bottom:1px solid var(--line)}header strong{letter-spacing:-.02em}
+.tools,.controls{justify-content:start;gap:.55rem}.bar{padding:1.4rem 0 1rem}
+button,select,.upload,input{font:inherit;font-weight:600;background:white;color:var(--ink);padding:.52rem .84rem;border:1px solid #99adac;border-radius:5px;max-width:100%;min-height:42px}
+button,select,.upload,summary{cursor:pointer}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+button:hover,summary:hover{background:#edf5f3}button:disabled{opacity:.5;cursor:default}
+:focus-visible,.upload:focus-within{outline:3px solid #245cba;outline-offset:3px}button[aria-pressed=true],.upload{background:var(--sea);color:white;border-color:var(--sea)}
+label,.meta,.small,small,footer{font-size:.898rem;color:var(--muted)}label{font-weight:600}select{display:block;color:var(--ink);margin-top:.24rem;font-size:.97rem}
+.controls label{min-width:0}.controls{align-items:end}#status{font-size:.91rem;color:var(--hot)}#status:empty{display:none}
+#notice{padding:.65rem 0;border-top:1px solid var(--line);font-weight:600;color:var(--hot)}
+#notice:empty{display:none}
+.work{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);border-block:1px solid var(--line);background:white}
+figure{min-width:0;padding:1.5rem 1.6rem 1.55rem 0;background:#f9faf7}
+#total{font-size:clamp(2.15rem,4vw,3.65rem);font-weight:625;line-height:1.06;letter-spacing:-.047em;margin:.25rem 0 .65rem}
+#lesson{margin:.4rem 0 1.35rem;max-width:60ch;font-size:1.04rem}
+#plot{display:grid;gap:.7rem;padding-bottom:.4rem}
+.mark{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;font-size:.94rem}
+.mark b{font-weight:650}.mark em{font-weight:500;font-style:normal}
+.rail{grid-column:1/-1;height:16px;position:relative;background:#e9eeec}
+.rail span{position:absolute;height:100%;background:#627a84;transition:width var(--m-state) var(--m-ease)}
+.rail i{position:absolute;height:calc(100% + 8px);top:-4px;border-left:1px solid var(--ink);z-index:1}
+.mark[data-impact] .rail span{background:var(--sea)}
+.mark[data-impact]{color:#006052;font-weight:650}
+.mark[data-impact] .rail{background:var(--soft)}
+#equation{border-top:1px solid var(--line);padding-top:.85rem;margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#equation b{display:block;font-size:1.12rem}
+aside{border-left:1px solid var(--line);padding:1.55rem 1.4rem;min-width:0}
+#state{color:var(--hot);font-size:.95rem;font-weight:650}#state[data-ready]{color:var(--sea)}
+aside h2{margin:.3rem 0 .7rem}.task{padding:1rem 0;border-top:1px solid var(--line);line-height:1.48}
+.task button{display:block;margin-top:.8rem;padding:.4rem .6rem;font-size:.91rem}
+.task h3{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.task p{margin-top:.34rem;font-size:.94rem}
+#tasks{max-height:21rem;overflow-y:auto;padding:5px}
+details{border-top:1px solid var(--line);padding:.65rem 0;font-size:.93rem}
+summary{font-weight:600;color:var(--sea)}details p{margin-top:.48rem}
+#proof{font:12px/1.5 Consolas,monospace}
+section{padding:1.3rem 0 1.5rem}#search{width:193px;font-size:.9rem;font-weight:400}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.945rem;margin-top:.75rem}
+th,td{padding:.7rem .7rem .7rem 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.85rem;font-weight:600}
+td:nth-child(n+3):not(:last-child),th:nth-child(n+3):not(:last-child){text-align:right}
+td:last-child,th:last-child{padding-left:1.4rem}
+#pager{margin-top:.85rem}footer{border-top:1px solid var(--line);margin-bottom:2rem;padding-top:1rem}footer p{margin-top:.4rem}
+[hidden]{display:none!important}
+@media(max-width:875px){.work{display:block}figure{padding:1.3rem 0}aside{border:0;border-top:1px solid var(--line);padding:1.1rem}.controls{width:100%}#tasks{max-height:none}#tasks .task{padding:.7rem 0}}
+@media(max-width:680px){main{width:90%}header{gap:.65rem}header .tools{font-size:.9rem}.bar{padding:1rem 0}.controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.6rem}select{width:100%;padding:.5rem .32rem}.controls label:last-child{grid-column:1/-1}.mark{font-size:.89rem}
+#total{font-size:clamp(1.8rem,8.2vw,2.5rem)}#equation b{font-size:1rem}
+table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+td,td:last-child{display:flex;justify-content:space-between;gap:.6rem;text-align:right;padding:.12rem 0;border:0}
+td:before{content:attr(data-name);color:var(--muted);text-align:left}tr{padding:.75rem 0;border-bottom:1px solid var(--line)}
+#search{width:100%}.split>label{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header><strong>Weekly Close &nbsp; / &nbsp; Revenue operations</strong><div class="tools">
+<button id="reset">Run example</button><label class="upload">Open close<input id="file" type="file" accept=".json,application/json"></label>
+</div></header>
+<p id="status" role="alert"></p>
+<div id="workspace">
+<div class="bar">
+<div><span class="meta" id="origin">Fictional close · North</span><h1>What moved the pipeline?</h1>
+<p class="meta" id="dates">6–13 November 2026 · USD</p></div>
+<div class="controls">
+<label>Edition<select id="edition" aria-label="Edition"></select></label>
+<label>Currency<select id="unit" aria-label="Currency"></select></label>
+<label>View<select id="basis"><option value="reported">Reported change</option><option value="previous">Same opening rule</option><option value="current">Same closing rule</option></select></label>
+</div></div>
+<p id="notice"></p>
+<div class="work">
+<figure data-picture aria-labelledby="caption">
+<figcaption id="caption">Reported movement · USD</figcaption>
+<div id="total" aria-live="polite">+5,922.99</div>
+<p id="lesson">USD 1,800.00 came from adding discovery to the closing rule.</p>
+<div id="plot">
+<div class="mark"><em>Created</em><b>+5,500.00</b><div aria-hidden="true" class="rail"><span style="left:18.86%;width:75.34%"></span><i style="left:18.86%"></i></div></div>
+<div class="mark"><em>Resized</em><b>−1,377.01</b><div aria-hidden="true" class="rail"><span style="left:0;width:18.86%"></span><i style="left:18.86%"></i></div></div>
+<div class="mark" data-impact><em>Stage definition</em><b>+1,800.00</b><div aria-hidden="true" class="rail"><span style="left:18.86%;width:24.66%"></span><i style="left:18.86%"></i></div></div>
+<div class="mark"><em>Net movement</em><b>+5,922.99</b><div aria-hidden="true" class="rail"><span style="left:18.86%;width:81.14%"></span><i style="left:18.86%"></i></div></div>
+</div>
+<div id="equation"><div><span class="meta" id="before">Opening balance</span><b id="start">46,500.01</b></div>
+<div><span class="meta" id="after">Closing balance</span><b id="end">52,423.00</b></div></div>
+</figure>
+<aside><div id="state">On hold</div><h2 id="question">Who needs to act?</h2>
+<div id="tasks"></div>
+<details open><summary>Stage rules</summary><p id="rules"></p></details>
+<details><summary>Evidence and sign-off</summary><p id="reviewer"></p><p id="proof"></p></details>
+</aside></div>
+<section><div class="split"><div><h2 id="list">Which deals explain the change?</h2><p class="meta" id="counter"></p></div><label>Find a reference <input type="search" id="search" autocomplete="off"></label></div>
+<table aria-labelledby="list"><thead><tr><th>Reference</th><th>Reason</th><th>Opening</th><th>Closing</th><th>Change</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="pager" class="split"><button id="prev">Previous</button><button id="next">Next</button></div>
+</section></div>
+<footer>Local review only. Keep reports private. Nothing is saved or sent.
+<p>Use a weekly-close/2 report, or an array of editions from one book. The viewer checks balances and rows. Verify the original receipt and authority with the owner before relying on a decision.</p></footer>
+</main>
+<script id="bundle" type="application/json">__SAVED__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), node=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n}
+const write=(id,value)=>el(id).textContent=value, list=x=>Array.isArray(x)
+const meaning={unexplained_out:'Missing from this cut',unexplained_in:'Unverified arrival',resized:'Amount changed',slipped_later:'Close date slipped',reclassified:'Stage changed',won:'Closed won',lost:'Closed lost'}
+const pretty=x=>Object.hasOwn(meaning,x)?meaning[x]:x.replaceAll('_',' ').replace(/^\w/,c=>c.toUpperCase())
+const sample=JSON.parse(el('bundle').textContent), money=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const cash=(x,sign=false)=>(x<0?'−':x>0&&sign?'+':'')+money.format(Math.abs(x)/100)
+const key=x=>typeof x==='string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(x)
+const tick=x=>typeof x==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x) && Number.isFinite(Date.parse(x))
+const unit=x=>['EUR','USD','GBP','CAD'].includes(x)
+const hash=x=>typeof x==='string' && /^[a-f0-9]{64}$/.test(x)
+const number=Number.isSafeInteger, expect=x=>{if(!x)throw Error()}
+let editions=[], page=0, generation=0
+const select=(id,options)=>el(id).replaceChildren(...options.map(([label,value])=>new Option(label,value)))
+function validate(r){
+  expect(r.schema==='weekly-close/2' && r.sql==='AGREES' && r.authority==='none' && r.external_actions===0)
+  expect(key(r.scope)&&key(r.edition)&&key(r.revision)&&hash(r.fingerprint)&&hash(r.input_digest)&&tick(r.previous)&&tick(r.current)&&r.previous<r.current)
+  expect(typeof r.synthetic==='boolean' && list(r.trace)&&r.trace.length<=200000 && list(r.open)&&list(r.resolved))
+  expect([r.old,r.new].every(a=>list(a)&&a.length&&a.every(key)))
+  expect(r.state===(r.open.length?'HOLD':'REVIEW'))
+  const units=Object.keys(r.by_currency)
+  expect(units.length>0 && units.every(unit))
+  for(const job of [...r.open,...r.resolved]){
+    expect(key(job.deal)&&unit(job.currency)&&key(job.owner)&&key(job.revision)&&number(job.exposure_minor)&&job.exposure_minor>=0&&tick(job.due)&&list(job.decisions))
+    expect(job.decisions.every(x=>key(x.action)&&key(x.proof)&&key(x.reviewer)))
+  }
+  const seen=new Set(), values=['previous_old','previous_new','current_old','current_new']
+  for(const row of r.trace){
+    const id=row.deal+' '+row.currency
+    expect(key(row.deal)&&key(row.reason)&&(!row.proof||key(row.proof))&&units.includes(row.currency)&&!seen.has(id))
+    expect(values.every(k=>number(row[k])&&row[k]>=0&&row[k]<=9999999999))
+    expect(row.current_new-row.previous_old===row.reported && row.current_old-row.previous_old===row.movement && row.current_new-row.current_old===row.definition)
+    seen.add(id)
+  }
+  for(const cur of units){
+    const rows=r.trace.filter(x=>x.currency===cur), d=r.by_currency[cur]
+    expect(rows.length&&d.residual===0&&values.every(k=>number(d[k])&&d[k]===rows.reduce((n,row)=>n+row[k],0)))
+    expect(d.headline===d.current_new-d.previous_old && d.movement_old===d.current_old-d.previous_old &&
+      d.movement_new===d.current_new-d.previous_new && d.definition_current===d.current_new-d.current_old)
+    if(r.restates)expect(key(r.restates)&&number(r.restatement_delta[cur]))
+  }
+  expect(!r.signoff||key(r.signoff.reviewer)&&tick(r.signoff.at))
+}
+function load(data,example){
+  const set=list(data)?data:[data]
+  expect(set.length>0&&set.length<=52)
+  set.forEach(validate)
+  expect(set.every(r=>r.scope===set[0].scope&&r.synthetic===set[0].synthetic))
+  expect(new Set(set.map(r=>r.edition)).size===set.length)
+  editions=set
+  select('edition',set.map((r,i)=>[r.edition+(r.restates?' · revision':''),i]))
+  el('basis').value='reported'
+  write('origin',(set[0].synthetic?'Fictional close': 'Private close')+' · '+set[0].scope+(example?' · Example':' · Imported'))
+  el('workspace').hidden=false;write('status','')
+  choose(true)
+}
+const now=()=>editions[Number(el('edition').value)]
+function choose(first=false){
+  const units=Object.keys(now().by_currency), keep=el('unit').value
+  select('unit',units.map(u=>[u,u]))
+  el('unit').value=!first&&units.includes(keep)?keep:units.includes('USD')?'USD':units[0]
+  render()
+}
+function basis(){
+  const mode=el('basis').value
+  return [mode==='current'?'previous_new':'previous_old',mode==='previous'?'current_old':'current_new',mode]
+}
+function render(){
+  const r=now(), u=el('unit').value, x=r.by_currency[u], [start,end,mode]=basis()
+  const delta=x[end]-x[start], reasons=new Map()
+  const trace=r.trace.filter(t=>t.currency===u)
+  for(const row of trace){
+    const n=mode==='reported'?row.movement:row[end]-row[start]
+    reasons.set(row.reason,(reasons.get(row.reason)||0)+n)
+  }
+  const bars=[...reasons].filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
+  if(mode==='reported'&&x.definition_current)bars.push(['stage_definition',x.definition_current])
+  expect(bars.reduce((n,b)=>n+b[1],0)===delta)
+  bars.push(['net_movement',delta])
+  const low=Math.min(0,...bars.map(b=>b[1])), high=Math.max(0,...bars.map(b=>b[1])), span=high-low||1
+  const rail=n=>100*(n-low)/span+'%'
+  write('caption',el('basis').selectedOptions[0].text+' · '+u)
+  write('dates',r.previous.slice(0,10)+' to '+r.current.slice(0,10)+' · Cut at '+r.current.slice(11,16)+' UTC')
+  write('total',cash(delta,true))
+  write('lesson',mode==='reported'&&x.definition_current?
+    'Under the opening rule, deals moved '+cash(x.movement_old,true)+'. The stage change accounts for '+cash(x.definition_current,true)+'.':
+    mode!=='reported'?'Using one rule on both dates changes the comparison by '+cash(delta-x.headline,true)+' from the reported figure.':
+    'The stage definition contributes zero at this cut. Check open items separately.')
+  const plot=el('plot');plot.replaceChildren()
+  for(const [k,n] of bars){
+    const mark=node('div','');mark.className='mark'
+    if(k===(mode==='reported'&&x.definition_current?'stage_definition':'net_movement'))mark.dataset.impact=''
+    const track=node('div','');track.className='rail';track.setAttribute('aria-hidden','true')
+    const bar=node('span',''), zero=node('i','')
+    bar.style.left=rail(Math.min(n,0));bar.style.width=100*Math.abs(n)/span+'%';zero.style.left=rail(0)
+    track.append(bar,zero);mark.append(node('em',pretty(k)),node('b',cash(n,true)),track);plot.append(mark)
+  }
+  write('start',cash(x[start]));write('end',cash(x[end]))
+  write('notice',r.restates?'Correction to '+r.restates+' · Closing balance changes by '+u+' '+cash(r.restatement_delta[u],true)+'. The signed edition remains available in the original book.':'')
+  write('rules','Opening stages include '+r.old.join(', ')+'. Closing stages include '+r.new.join(', ')+'.')
+  write('reviewer',r.revision+' · '+(r.signoff?'Recorded by '+r.signoff.reviewer+' at '+r.signoff.at:'Awaiting sign-off.'))
+  write('proof',r.fingerprint)
+  write('state',r.open.length?'Hold · '+r.open.length+' open across all currencies':'Ready for human review')
+  el('state').toggleAttribute('data-ready',!r.open.length)
+  write('question',r.open.length?'Who needs to act?':'What cleared?')
+  const tasks=el('tasks');tasks.replaceChildren()
+  for(const x of (r.open.length?r.open:r.resolved).slice().sort((a,b)=>a.due.localeCompare(b.due)).slice(0,20)){
+    const row=node('div','');row.className='task'
+    const title=node('h3',x.deal);title.append(node('span',x.currency+' '+cash(x.exposure_minor)))
+    row.append(title,node('p',x.owner+' · '+pretty(x.reason)),node('p','Original due '+x.due.slice(0,16).replace('T',' ')+' UTC'))
+    row.append(node('p','Source '+x.revision+'. '+(x.decisions.length?x.decisions.map(d=>pretty(d.action)+' · '+d.proof).join(' / '):'Ask for the missing evidence.')))
+    if(Object.hasOwn(r.by_currency,x.currency)&&r.trace.some(t=>t.currency===x.currency&&t.deal===x.deal)){
+      const b=node('button','Inspect '+x.deal)
+      b.onclick=()=>{el('unit').value=x.currency;render();el('search').value=x.deal;drawRows();el('search').focus()}
+      row.append(b)
+    }else row.append(node('p','Carried from an earlier cut. Inspect the original edition.'))
+    tasks.append(row)
+  }
+  if(!tasks.children.length)tasks.append(node('p','No outstanding gaps in this edition. Check the source and sign-off.'))
+  if((r.open.length||r.resolved.length)>20)tasks.append(node('p','First 20 shown. Read the full report for every item.'))
+  page=0;el('search').value='';drawRows()
+}
+function drawRows(){
+  const r=now(), [from,to,mode]=basis(), term=el('search').value.trim().toLowerCase()
+  const entries=r.trace.filter(x=>x.currency===el('unit').value&&x.deal.toLowerCase().includes(term))
+    .sort((a,b)=>Math.abs(b[to]-b[from])-Math.abs(a[to]-a[from])||a.deal.localeCompare(b.deal))
+  const rows=el('rows');rows.replaceChildren()
+  const headings=[...document.querySelectorAll('th')].map(n=>n.textContent)
+  for(const x of entries.slice(page*25,page*25+25)){
+    const tr=node('tr','')
+    const reason=mode==='reported'&&x.definition?
+      x.movement?pretty(x.reason)+' + rule change':'Stage definition':
+      x[to]===x[from]&&x.reason==='resized'?'No counted change':pretty(x.reason)
+    for(const [n,v] of [x.deal,reason,cash(x[from]),cash(x[to]),cash(x[to]-x[from],true),x.proof||(x.reason.startsWith('unexplained')?'Missing':'Paired cuts')].entries()){
+      const td=node('td',v);td.dataset.name=headings[n];tr.append(td)
+    }
+    rows.append(tr)
+  }
+  write('counter',entries.length?(page*25+1)+'–'+Math.min(page*25+25,entries.length)+' of '+entries.length+' · '+el('unit').value:'No matching references')
+  el('pager').hidden=entries.length<=25;el('prev').disabled=!page;el('next').disabled=(page+1)*25>=entries.length
+}
+el('reset').onclick=()=>{generation++;load(sample,true)}
+el('edition').onchange=()=>choose()
+el('unit').onchange=el('basis').onchange=render
+el('search').oninput=()=>{page=0;drawRows()}
+el('prev').onclick=()=>{page--;drawRows()};el('next').onclick=()=>{page++;drawRows()}
+el('file').onchange=async()=>{
+  const file=el('file').files[0];if(!file)return
+  const order=++generation
+  try{
+    expect(file.size<=32*1024*1024)
+    const raw=new TextDecoder('utf8',{fatal:true}).decode(await file.arrayBuffer())
+    if(order!==generation)return
+    const data=JSON.parse(raw), stack=[]
+    for(const m of raw.matchAll(/("(?:[^"\\]|\\.)*")\s*(:?)|[{}]/g)){
+      if(m[0]==='{')stack.push(new Set())
+      else if(m[0]==='}')stack.pop()
+      else if(m[2]){const k=JSON.parse(m[1]);expect(!stack.at(-1).has(k));stack.at(-1).add(k)}
+    }
+    load(data,false)
+  }catch{
+    if(order===generation){el('workspace').hidden=true;editions=[];write('status','Could not verify the close. Check the file size, currency totals, deal rows and receipt. Load a fresh report or run the example.')}
+  }finally{if(order===generation)el('file').value=''}
+}
+load(sample,true)
+</script></body></html>

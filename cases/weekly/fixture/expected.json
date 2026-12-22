@@ -1,0 +1,38 @@
+{
+  "case_id": "weekly-definition-change-v1",
+  "amounts": "USD cents",
+  "valid": {
+    "status": "REVIEW",
+    "reason": "DEFINITION_CHANGED",
+    "previous_old": 1200000,
+    "previous_new": 1500000,
+    "current_old": 1000000,
+    "current_new": 1800000,
+    "headline_change": 600000,
+    "movement_under_old": -200000,
+    "movement_under_new": 300000,
+    "definition_effect_previous": 300000,
+    "definition_effect_current": 800000,
+    "interaction": 500000,
+    "primary_path_residual": 0,
+    "alternate_path_residual": 0,
+    "primary_path_details": [
+      {
+        "deal_id": "D17",
+        "movement_under_old": -200000,
+        "definition_effect_current": 0
+      },
+      {
+        "deal_id": "D42",
+        "movement_under_old": 0,
+        "definition_effect_current": 800000
+      }
+    ]
+  },
+  "filtered_previous": {
+    "status": "BLOCKED",
+    "reason": "INCOMPARABLE_EXPORT_SCOPE",
+    "repair": "Re-export the previous snapshot with all stages and the same population as the current snapshot.",
+    "decomposition": null
+  }
+}

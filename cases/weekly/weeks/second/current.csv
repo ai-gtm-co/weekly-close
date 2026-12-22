@@ -1,0 +1,5 @@
+deal_id,stage,amount_minor,currency,close_date
+Q-9,won,4512300,USD,2026-11-19
+Q-11,qualified,180000,USD,2026-12-21
+Q-15,qualified,567500,USD,2026-11-30
+E-7,qualified,210024,EUR,2027-01-10

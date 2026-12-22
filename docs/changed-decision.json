@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Restore the complete roster, periods, stage definitions and evidence. Use the durable close workflow for a continuation.",
+  "owner": "Sales operations",
+  "reason": "INCOMPLETE",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Prior close history and restatements",
+    "Source authenticity",
+    "Actual financial sign-off"
+  ],
+  "workflow": "weekly-close"
+}

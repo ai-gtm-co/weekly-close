@@ -1,0 +1,46 @@
+{
+  "authority": "none",
+  "checked": [
+    "Previous and current cuts",
+    "Both opening and current definitions",
+    "Unresolved exposure by currency"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "by_currency_minor": {
+      "EUR": {
+        "headline": -217543,
+        "interaction": 0,
+        "movement_new": -217543,
+        "movement_old": -217543,
+        "rule_current": 0,
+        "rule_previous": 0
+      },
+      "USD": {
+        "headline": 592299,
+        "interaction": 80001,
+        "movement_new": 492300,
+        "movement_old": 412299,
+        "rule_current": 180000,
+        "rule_previous": 99999
+      }
+    },
+    "open_items": 1,
+    "open_minor": {
+      "EUR": 7519
+    }
+  },
+  "input_sha256": "6679a6945a75ca2fa691823ddfe6e99ceefd24ec9eace70f8c9d1e419694f98f",
+  "mode": "example",
+  "next": "Resolve each outstanding movement in its original currency before sign-off.",
+  "owner": "Sales operations",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Prior close history and restatements",
+    "Source authenticity",
+    "Actual financial sign-off"
+  ],
+  "workflow": "weekly-close"
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Weekly Close · Handbook</title>
+<style>
+:root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.61 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule)}.head,.layout{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.head{min-height:68px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:13px;flex-wrap:wrap}
+.head a{font-weight:650;font-size:18px;text-decoration:none}.head a:first-child{color:var(--ink)}.head a:last-child{font-size:15px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+aside{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding:0 10px 8px 4px}
+nav{display:grid;gap:3px;margin:15px 0}
+nav a{font-size:15px;line-height:1.3;color:var(--sub);text-decoration:none;padding:9px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent)}nav a[aria-current]{font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;min-width:0;width:100%;padding:10px 12px}
+label{font-weight:600;font-size:15px;display:block;margin:3px 0 8px}.nothing{color:var(--sub);font-size:15px}
+main{min-width:0;max-width:866px}article{padding-bottom:45px;overflow-wrap:anywhere;outline:none}article:focus-visible{outline:0}
+a{color:var(--link);text-underline-offset:3px}p{margin:1em 0}picture{display:block}picture img{display:block;width:100%;height:auto;border-radius:5px}
+h1:has(picture){margin:0}h1:has(picture)+p a{font-size:15px;display:inline-block;margin:2px 0}
+h1,h2,h3,h4{letter-spacing:-.023em;text-wrap:balance;line-height:1.2;margin:1.6em 0 .55em}
+h1{margin-top:0;font-size:clamp(29px,4vw,42px)}h2{border-bottom:1px solid var(--rule);padding-bottom:11px;font-size:clamp(22px,2.25vw,29px)}h3{font-size:21px}
+pre,code{font-family:Consolas,monospace;font-size:.9em}code{background:var(--soft);word-break:normal;white-space:normal;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#102a37;color:#e6f7f2;padding:18px 21px;line-height:1.47;border-radius:6px}
+pre code{white-space:pre-wrap;background:none;padding:0;font-size:1em}blockquote{margin:24px 0;padding:9px 17px;color:var(--sub);border-left:3px solid var(--accent)}
+.table{max-width:100%;overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;width:100%;text-align:left;line-height:1.46}
+th,td{border:1px solid var(--rule);vertical-align:top;padding:10px 12px;min-width:108px}th{background:var(--soft)}td:first-child{font-weight:550}
+li{margin:8px 0}ul,ol{padding-left:1.35em}
+.raw{border-top:1px solid var(--rule);padding:16px 0;color:var(--sub);font-size:15px}
+button{border:1px solid var(--rule);color:var(--link);background:var(--paper);border-radius:5px;font:inherit;min-height:44px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden],.mobile{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
+@media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Weekly Close</a><a href="Review.html">Explore the case</a></div></header>
+<div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
+<label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
+<nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--operator-guide">Operator guide</a>
+<a href="#doc-cases--weekly--readme">Did the pipeline grow, or did the definition change?</a>
+<a href="#doc-docs--bring-your-data">Bring your own data</a>
+<a href="#doc-docs--decision-note">How much movement can the team defend on Friday?</a>
+<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a>
+<a href="#doc-docs--weekly">Run a second Friday close</a>
+<a href="#doc-contributing">Report a discrepancy</a>
+<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Weekly Close · Separate $4,122.99 of pipeline movement from a $1,800 reporting change. Fictional example."></picture></h1>
+<p><a href="#doc-readme___run-a-friday-close"><strong>Start here</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="#doc-docs--weekly">Close procedure</a>   ·   <a href="Review.html">Offline walkthrough</a></p>
+<p><strong>Pipeline grew by $5,922.99. How much survives last Friday’s reporting rule?</strong> Compare the same deals under both rules, carry unresolved records forward and keep the signed numbers when a correction arrives.</p>
+<h2 id="doc-readme___run-a-friday-close">Run a Friday close</h2>
+<p>Extract the whole ZIP or clone the repository. From its root, run the example with Python 3.12. No packages, keys or account needed.</p>
+<pre><code>python -I -B -S try_case.py</code></pre>
+<p>The <a href="try_case.py">exercise</a> checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add <code>--json</code> for the underlying figures.</p>
+<h2 id="doc-readme___what-changed-under-each-rule">What changed under each rule</h2>
+<picture>  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="940" alt="Created $5,500. Resized by minus $1,377.01. Movement at the opening rule is $4,122.99. Discovery adds $1,800. Fictional example."></picture>
+<p><em>Fictional data.</em> <a href="Review.html">Open Review.html locally to compare three decisions</a> · <a href="docs/result.json">Inspect the numbers</a></p>
+<p>Open <a href="Weekly-Close.html">Weekly-Close.html</a> from the extracted folder. Choose <strong>Same opening rule</strong> and follow <strong>E-9</strong> into the next edition.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Question</th><th>Answer from the fictional close</th></tr></thead><tbody><tr><td>What changed under the original rule?</td><td>+$5,500 created, −$1,377.01 resized</td></tr><tr><td>What remains on the original basis?</td><td>+$4,122.99</td></tr><tr><td>What came from including discovery at close?</td><td>+$1,800.00</td></tr><tr><td>What would the new rule show in both weeks?</td><td>+$4,923.00</td></tr></tbody></table></div>
+<p>The two constant-rule measurements answer different questions. Pick a basis before discussing growth. Keep the €75.19 disappearance separate from the dollar bridge.</p>
+<h2 id="doc-readme___give-fridays-exception-to-another-person">Give Friday’s exception to another person</h2>
+<pre><code>python -B -m cases.weekly.close --demo</code></pre>
+<ol><li><strong>nov-13</strong> records the gap against Sales Operations. Finance acknowledges it at sign-off.</li><li><strong>nov-20</strong> transfers the same item to Territory Operations. The original deadline of 16 November at 17:00 UTC stays attached.</li><li><strong>nov-20-b</strong> is a separate correction. The $100 reduction leaves the earlier signed edition available for comparison.</li></ol>
+<p>The demo exits successfully after reproducing the holds. A missing page in a new import exits 4. Recover the full export and rerun before quoting a total.</p>
+<h2 id="doc-readme___run-another-close">Run another close</h2>
+<p>Start with <a href="#doc-docs--weekly">two sales exports, the policy and a separate roster</a>. Use a new local database outside source control. Choose the time window, reporting owner, stage mapping, currency and evidence for each change. The reporting owner must sign each edition separately. A local signature records a claim and cannot authenticate the person.</p>
+<p><a href="cases/weekly/control.sql">Check the SQL at deal grain</a> · <a href="#doc-cases--weekly--readme">Understand the four measurements</a> · <a href="cases/weekly/weeks">Inspect the three editions</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>The headline adds $5,922.99. Under the opening rule, movement accounts for $4,122.99. This is the fictional input for the folder command.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>HOLD</code> and exit 3. Resolve each outstanding movement in its original currency before sign-off.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___in-the-next-review">In the next review</h2>
+<p>Reconcile headline minus movement minus rule effect by currency. Track unresolved items beside the bridge. A zero residual can coexist with an unresolved deal.</p>
+<p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
+<p>Version 0.3.0. All worked records are fictional. See the <a href="LICENSE">rights notice</a>. This edition adds no project-wide open-source license. Open <a href="Handbook.html">Handbook.html</a> locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. <a href="#doc-security">Safe use and reporting</a> · <a href="#doc-contributing">Reproduce a discrepancy</a></p>
+<p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___reconcile-a-weekly-pipeline-call">Reconcile a weekly pipeline call</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--weekly">Book and SQL commands</a> · <a href="Weekly-Close.html">Open the weekly viewer locally</a></p>
+<p><strong>Decision owner</strong> — Revenue operations prepares the cut. Finance confirms the reporting basis. The assigned operator owns each exception across weeks until evidence resolves it. An acknowledgment of the report does not close an exception.</p>
+<h2 id="doc-docs--operator-guide___build-the-bridge-yourself">Build the bridge yourself</h2>
+<p>Inspect <a href="cases/weekly/weeks/first/current.csv">the closing rows</a> and <a href="cases/weekly/weeks/first/policy.json">stage rules</a>. Values in the CSV are integer hundredths. <code>4512300</code> means $45,123.00 on a USD row. Dates refer to the forecast window. The snapshot cutoff is a separate UTC instant.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Deal</th><th>What changed</th><th>Why it matters</th></tr></thead><tbody><tr><td>Q-9</td><td>Qualified value fell by $1,377.01.</td><td>This change counts under both stage rules.</td></tr><tr><td>Q-15</td><td>$5,500 appeared with a creation reference.</td><td>New pipeline can be explained by a source event.</td></tr><tr><td>Q-11</td><td>Discovery holds $1,800 at close.</td><td>Including this stage raises the headline without a new qualified deal.</td></tr><tr><td>E-7</td><td>€2,100.24 moved beyond the time window.</td><td>It can leave the reported period while staying open.</td></tr><tr><td>E-9</td><td>€75.19 disappeared.</td><td>Absence alone does not establish a loss.</td></tr></tbody></table></div>
+<h3 id="doc-docs--operator-guide___choose-the-comparison-before-quoting-growth">Choose the comparison before quoting growth</h3>
+<ul><li><strong>Sales execution.</strong> Keep the original definition fixed. $50,623.00 minus $46,500.01 equals <strong>$4,122.99</strong>.</li><li><strong>Today’s definition.</strong> Restate both cuts on the new basis. $52,423.00 minus $47,500.00 equals <strong>$4,923.00</strong>.</li><li><strong>Previously reported to currently reported.</strong> Compare $52,423.00 with $46,500.01. The headline increases by <strong>$5,922.99</strong>.</li></ul>
+<p>The two fixed-rule movements differ by $800.01. Discovery rose from $999.99 to $1,800. Counting that interaction again would double-count part of the movement.</p>
+<h2 id="doc-docs--operator-guide___repeat-the-close-with-your-own-files">Repeat the close with your own files</h2>
+<p>Use a controlled copy of each <a href="cases/weekly/weeks">weekly folder</a>. Supply previous and current CSVs containing the same five columns, a reporting policy and a control supplied by the steward. Include closed and out-of-window rows. Identify the true primary business unit and never convert currency implicitly.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Checkpoint</th><th>Stop when</th><th>Recovery</th></tr></thead><tbody><tr><td>Import</td><td>A page is incomplete or an expected ID is missing.</td><td>Recover the complete extract, obtain the independent count and retry the same cut.</td></tr><tr><td>Calculate</td><td>A per-deal SQL check differs from the calculated movement.</td><td>Inspect the row and rule before considering any total.</td></tr><tr><td>Sign</td><td>The prior edition, approval fingerprint or acknowledgment is wrong.</td><td>Retrieve the original edition and obtain a current review.</td></tr><tr><td>Correct</td><td>A name already belongs to different content.</td><td>Preserve the signed original. Record a distinct edition, predecessor and reason.</td></tr></tbody></table></div>
+<p>Follow <a href="#doc-docs--weekly___make-a-local-book">the local book procedure</a>. Keep the database outside the checkout. Repeating an identical import retrieves the stored version. Never replace a signed period with a corrected file of the same name.</p>
+<h2 id="doc-docs--operator-guide___handoff-example">Handoff example</h2>
+<blockquote>Qualified pipeline rose $4,122.99. The decision to include discovery explains another $1,800. Keep the unexplained €75.19 separate. Territory Operations inherited E-9 with its original 16 November deadline. Compare the later $100 reduction with the signed 20 November edition.</blockquote>
+<p>A private reporting packet should retain the scope, cutoff, both rules, unresolved references, owner, due time, sign-off fingerprint and any later restatement. The operational database remains authoritative when the viewer shows only the first twenty outstanding items.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-cases--weekly--readme" tabindex="-1" aria-label="Did the pipeline grow, or did the definition change?"><h1 id="doc-cases--weekly--readme___did-the-pipeline-grow-or-did-the-definition-change">Did the pipeline grow, or did the definition change?</h1>
+<p>From the checkout with Python 3.11+ and SQLite 3.37+, run the first two commands. The third is a deliberate hold with exit 3.</p>
+<pre><code>python -B -m cases.weekly
+python -B -m cases.weekly --json --out weekly-review.json
+python -B -m cases.weekly --filtered</code></pre>
+<p>The first command prints a meeting note. Add <code>--out weekly.txt</code> for a new UTF-8 file. The JSON export includes the per-deal calculation and both paths. Keep both files private. An existing destination is never overwritten.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Same two deals</th><th>6 Nov</th><th>13 Nov</th><th>Movement</th></tr></thead><tbody><tr><td>Qualified only</td><td>$12,000</td><td>$10,000</td><td>−$2,000</td></tr><tr><td>Also include discovery</td><td>$15,000</td><td>$18,000</td><td>+$3,000</td></tr></tbody></table></div>
+<p>The dashboard switched rules at the second observation. D17 lost $2,000 on a comparable basis. D42 contributed $8,000 when discovery entered the final total. The headline increase is $6,000. Switch first and D42 would already contribute $3,000 on 6 November. Comparable movement would then be $3,000. Both paths account for the same $5,000 interaction between time and definition. Adding it again would double count. Ask the reporting owner which rule belongs in the continuing series before describing growth.</p>
+<h2 id="doc-cases--weekly--readme___bring-a-permitted-export">Bring a permitted export</h2>
+<p>Work in a private directory outside version control. Copy the <a href="cases/weekly/fixture/case.json">manifest</a>, remove the optional <code>invalid_previous</code> entry and set <code>synthetic</code> to false for a real comparison. Define both sets of included stages and the common inclusive close window. Retain the case ID, which identifies this v1 contract. Old applies at the previous UTC observation and new at the current one. These are two observation points. An exact midweek rollout date is unknown unless supplied separately.</p>
+<p>Supply two differently named UTF-8 files with the <a href="cases/weekly/fixture/previous.csv">exact CSV header</a>. Keep one row per stable pseudonymous deal per snapshot. Use integer USD cents from 0 to 9,999,999,999. Match stage labels against the declared vocabulary. Date fields are calendar dates. Set the independent source counts and completeness assertions before comparing. Run <code>python -B -m cases.weekly --folder PATH</code>. Never upload exports. The output contains deal IDs and financial data.</p>
+<p>This paired-cohort tool requires identical deal IDs across complete, all-stage snapshots. A filtered population, count mismatch or swapped key produces a hold and <strong>no decomposition</strong>. Request both complete snapshots. An invalid unit, duplicate key, unknown field or failed SQL control stops with exit 2. The tool cannot detect an upstream omission common to both files and both source counts. Require the source owner&#x27;s confirmation. For genuine arrivals, losses, disappearances or currency movement, use the ordinary pipeline bridge with a single agreed definition.</p>
+<h2 id="doc-cases--weekly--readme___independent-control">Independent control</h2>
+<p><a href="cases/weekly/bridge.py">Python</a> values each deal under both rules. <a href="cases/weekly/control.sql">SQLite</a> joins two flags per declared stage to a unique snapshot key, pivots four cells at deal grain and computes the interaction in the opposite direction. Any row disagreement stops the report, even when the aggregate still matches. No activity join is permitted. The local implementation materializes both snapshots plus the trace in memory, up to 100,000 deals per export. Large-volume cost is unmeasured. Read the <a href="contracts/weekly-review-1.schema.json">receipt schema</a>.</p>
+<p>Run <code>python -B -m unittest cases.weekly.test_weekly</code> to check the <a href="cases/weekly/fixture/expected.json">original synthetic expectations</a>, date boundaries, malformed inputs, a filtered negative and an offsetting penny error. The five fixture files are the unchanged synthetic weekly-definition-change-v1 exercise. The calculator never loads the expected answers.</p><p class="raw"><a href="cases/weekly/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Sales operations</strong> · Explain the reporting change and business movement in a standalone weekly cut.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>HOLD</strong> · The headline adds $5,922.99. Under the opening rule, movement accounts for $4,122.99.</p>
+<p>The remaining $1,800 comes from the rule on the current cut. Under the new rule, $4,923 of movement plus $999.99 from the earlier cut gives the same headline. The $800.01 interaction explains why those paths differ. Keep the €75.19 exception in EUR.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Resolve each outstanding movement in its original currency before sign-off.</p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../weekly-close-input
+python -I -B -S handoff.py --folder ../weekly-close-input</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>control.json</code></td><td><a href="cases/weekly/weeks/first/control.json">cases/weekly/weeks/first/control.json</a></td></tr><tr><td><code>current.csv</code></td><td><a href="cases/weekly/weeks/first/current.csv">cases/weekly/weeks/first/current.csv</a></td></tr><tr><td><code>previous.csv</code></td><td><a href="cases/weekly/weeks/first/previous.csv">cases/weekly/weeks/first/previous.csv</a></td></tr><tr><td><code>policy.json</code></td><td><a href="cases/weekly/weeks/first/policy.json">cases/weekly/weeks/first/policy.json</a></td></tr></tbody></table></div>
+<p>Use a standalone initial cut with both exports, the comparison policy and an independent control. Compare the headline against movement under either fixed rule. The two decompositions must agree. The database for this summary is temporary. Use the full weekly command for a durable journal.</p>
+<p><strong>Change one thing in a practice copy.</strong> Remove one row from current.csv without changing the independent roster. The original receipt must no longer reproduce. Reacquire the export before signing.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p>Choose the comparison rule and follow up open movement in each currency before signing the cut.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Previous and current cuts</td><td>Prior close history and restatements</td></tr><tr><td>Both opening and current definitions</td><td>Source authenticity</td></tr><tr><td>Unresolved exposure by currency</td><td>Actual financial sign-off</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../weekly-close-input --save ../weekly-close-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Restore the complete roster, periods, stage definitions and evidence. Use the durable close workflow for a continuation.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--decision-note" tabindex="-1" aria-label="How much movement can the team defend on Friday?"><h1 id="doc-docs--decision-note___how-much-movement-can-the-team-defend-on-friday">How much movement can the team defend on Friday?</h1>
+<p><strong>Separate the reporting change.</strong> The USD headline rose by $5,922.99. Using the opening rule gives $4,122.99 of movement. The current snapshot contributes a further $1,800 from the rule change. Keep the €75.19 open item with its owner.</p>
+<h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
+<p>From the repository root, run these commands one at a time with the <a href="#doc-readme">documented runtime</a>. They create a new folder of fictional data next to the checkout. Use an empty destination. Leave the first folder unchanged for comparison.</p>
+<pre><code>python -I -B -S handoff.py --init ../weekly-close-input
+python -I -B -S handoff.py --folder ../weekly-close-input</code></pre>
+<p>Expect <strong><code>HOLD</code> (exit 3)</strong>. Check the <a href="docs/example-decision.json">first decision</a> before interpreting a nonzero exit. The program cannot authorize an operational change.</p>
+<h2 id="doc-docs--decision-note___change-one-thing">Change one thing</h2>
+<p>Create a second copy of the practice data.</p>
+<pre><code>python -I -B -S handoff.py --init ../weekly-close-second</code></pre>
+<p>Leave out the last data row in <code>current.csv</code>. Preserve the independently supplied roster and the prior snapshot.</p>
+<pre><code>python -I -B -S handoff.py --folder ../weekly-close-second</code></pre>
+<p>Expect <strong><code>UNVERIFIED</code> (exit 4)</strong>. The current population can no longer be proven. A missing record cannot safely become a loss, a win or a zero. Obtain the row or a documented retirement. Compare the <a href="docs/changed-decision.json">second decision</a> with the first. An invalid or unverified input supplies no decision amounts.</p>
+<h2 id="doc-docs--decision-note___take-it-to-the-owner">Take it to the owner</h2>
+<p><strong>Sales operations</strong> · Include both cutoffs, rule versions, movement under the opening definition and an owner for every exception. Ask the person signing the close which series should continue next week.</p>
+<p>Keep this note in the approved internal system. Use a reference to restricted evidence instead of copying rows into the note.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
+<h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
+<p>Reconcile headline minus movement minus rule effect by currency. Track unresolved items beside the bridge. A zero residual can coexist with an unresolved deal.</p>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Weekly Close</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--shared-materials" tabindex="-1" aria-label="Files also available in Revenue Skills"><h1 id="doc-docs--shared-materials___files-also-available-in-revenue-skills">Files also available in Revenue Skills</h1>
+<p>These files in Weekly Close 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Weekly Close</th><th>Revenue Skills</th></tr></thead><tbody><tr><td><code>cases/weekly/weeks/first/control.json</code></td><td><code>skills/gtm-pipeline-bridge/examples/weekly/steward.json</code></td></tr><tr><td><code>cases/weekly/weeks/first/policy.json</code></td><td><code>skills/gtm-pipeline-bridge/examples/weekly/exports/policy.json</code></td></tr><tr><td><code>docs/example-decision.json</code></td><td><code>examples/agenda/weekly-close.json</code></td></tr></tbody></table></div>
+<h2 id="doc-docs--shared-materials___which-copy-are-you-using">Which copy are you using?</h2>
+<p>For the copies in Revenue Skills, see its <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/LICENSE">MIT license</a> and <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/NOTICE.md">scope and exclusions</a>. Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.</p>
+<p>The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the <a href="LICENSE">project terms</a> and <a href="#doc-docs--design--readme">design notices</a> for this edition.</p>
+<p><a href="#doc-readme">Return to Weekly Close</a></p><p class="raw"><a href="docs/shared-materials.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--weekly" tabindex="-1" aria-label="Run a second Friday close"><h1 id="doc-docs--weekly___run-a-second-friday-close">Run a second Friday close</h1>
+<p>A reporting owner needs to know what changed, what the team is counting and which exceptions still belong to somebody. Open <a href="Weekly-Close.html">Weekly-Close.html</a> locally for a complete rehearsal. Everything on the page comes from the <a href="cases/weekly/weeks">three input folders</a>. No account or sibling project is needed.</p>
+<h2 id="doc-docs--weekly___compare-the-same-pipeline-under-two-rules">Compare the same pipeline under two rules</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>USD calculation</th><th>Opening</th><th>Closing</th><th>Movement</th></tr></thead><tbody><tr><td>Qualified only on both dates</td><td>46,500.01</td><td>50,623.00</td><td>+4,122.99</td></tr><tr><td>Qualified and discovery on both dates</td><td>47,500.00</td><td>52,423.00</td><td>+4,923.00</td></tr><tr><td>Opening rule then closing rule</td><td>46,500.01</td><td>52,423.00</td><td>+5,922.99</td></tr></tbody></table></div>
+<p>Q-15 has a creation reference for 5,500.00. Q-9 shrank by 1,377.01. Together those explain the first row. Q-11 adds 1,800.00 when discovery enters the closing definition. It would have added only 999.99 on the opening date. The difference between the two same-rule movements is 800.01. Do not count that interaction again.</p>
+<p>Select EUR. A 2,100.24 close slipped beyond the interval and E-9 disappeared. The second item leaves 75.19 unexplained. It belongs to sales operations, due 16 November at 17:00 UTC. In <code>nov-20</code> the owner becomes territory operations while the original deadline remains. The correction <code>nov-20-b</code> supplies evidence and reduces the USD closing figure by 100.00. The earlier signed close keeps its own value.</p>
+<h2 id="doc-docs--weekly___make-a-local-book">Make a local book</h2>
+<p>From this repository root with Python 3.11 or later, use a new database in a private working folder. Replace <code>PRIVATE</code> with its path. All inputs below are fictional.</p>
+<pre><code>python -B -m cases.weekly.close --demo
+python -B -m cases.weekly.close --folder cases/weekly/weeks/first --db PRIVATE/book.sqlite --json
+python -B -m cases.weekly.close --db PRIVATE/book.sqlite --show latest</code></pre>
+<p>The first command is disposable. The second records an edition and exits 3 on its expected hold. Read the full queue. An independent reviewer may acknowledge publication with unresolved items only under the team&#x27;s reporting rules. Substitute the printed fingerprint below. A local signature records the reviewer&#x27;s assertion. It provides no proof of identity.</p>
+<pre><code>python -B -m cases.weekly.close --db PRIVATE/book.sqlite --sign nov-13 --reviewer finance --at 2026-11-14T09:00:00Z --fingerprint FINGERPRINT --ack-open
+python -B -m cases.weekly.close --db PRIVATE/book.sqlite --folder cases/weekly/weeks/second --json
+python -B -m cases.weekly.close --db PRIVATE/book.sqlite --show nov-13 --json</code></pre>
+<p>Inspect the carried record, acknowledge <code>nov-20</code> with its own fingerprint and a later review time, then load <code>cases/weekly/weeks/correction</code>. Repeating the exact same input returns the stored edition. A reused name with different content stops. Use <code>--show EDITION --json</code> to retrieve previous decisions. Save one UTF-8 JSON report or an array from the same scope, up to 32 MiB and 52 editions, for the offline viewer. The viewer displays the first 20 outstanding items. The complete report remains the source.</p>
+<h2 id="doc-docs--weekly___use-your-own-cuts">Use your own cuts</h2>
+<p>Start with <a href="cases/weekly/weeks/first">first</a>, <a href="cases/weekly/weeks/second">second</a> and <a href="cases/weekly/weeks/correction">correction</a> as separate directory templates. Use authorized pseudonymous data and a fresh database per scope, reporting period and source.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>File</th><th>Supplier</th><th>Check</th></tr></thead><tbody><tr><td><code>previous.csv</code> and <code>current.csv</code></td><td>CRM owner</td><td>One durable deal ID per cut. Use <code>deal_id,stage,amount_minor,currency,close_date</code>. Amounts are nonnegative integer hundredths up to 9,999,999,999. Use USD, CAD, EUR or GBP and YYYY-MM-DD dates. Keep the full population including closed deals.</td></tr><tr><td><code>policy.json</code></td><td>Reporting owner</td><td>Define UTC cuts, inclusive close-date period, stage vocabulary and the old and new inclusion sets. Keep terminal <code>won</code> and <code>lost</code> outside both. Set <code>synthetic</code> false for a permitted operating file. Supply a stable source and distinct edition and revision names.</td></tr><tr><td><code>control.json</code></td><td>Separate steward</td><td>Supply independent membership and page counts at both cuts. Record proven creations, exits and scope changes with references effective after the previous cut and through the current cut. Keep unexplained changes open.</td></tr><tr><td><code>handoff.json</code> when available</td><td>Skills intake</td><td>Preserve the map revision and input digest with the other files. Pass the separately retained <code>normalized_digest</code> as <code>--expected DIGEST</code>. A missing or changed input stops import. The close recomputes every movement.</td></tr></tbody></table></div>
+<p>Use short IDs up to 80 characters. Begin with a letter or digit and use letters, digits, dot, underscore and hyphen. Use UTC times with seconds and a final Z. For a normal continuation set <code>follows</code> to the latest edition. The previous cut and opening rule must reproduce that edition&#x27;s closing cut and rule. For a correction keep the earlier base, supply <code>restates</code> and a short reason code, and use a new revision and edition. Never overwrite an edition to hide late evidence.</p>
+<p>A decision cites the outstanding issue, reviewer, owner, action and proof. A current owner or the steward can transfer or decline. Only the steward can resolve an item. A handoff never restarts the clock. An empty current export cannot silently clear last week&#x27;s work.</p>
+<h2 id="doc-docs--weekly___read-it-in-a-warehouse-workflow">Read it in a warehouse workflow</h2>
+<p>Use a read-only SQLite connection with JSON functions. The views preserve edition grain. Summing every edition would double-count corrections.</p>
+<pre><code>SELECT b.* FROM weekly_balance AS b
+JOIN latest_close AS c ON c.id = b.edition
+ORDER BY b.currency;
+
+SELECT edition, deal, currency, reason, movement_minor, definition_minor, evidence
+FROM movement_legs WHERE edition = &#x27;nov-13&#x27; ORDER BY currency, deal;</code></pre>
+<p>Use <code>outstanding</code> for the work queue and <code>signed_editions</code> to reconstruct the published series. Store the database and independent control files under separate custody. Append-only triggers deter routine changes. Someone who controls the file can replace it.</p>
+<p>A completed review exits 0, an invalid contract exits 2, a completed hold exits 3, a failed population or prior-cut check exits 4, and unavailable storage exits 5. The standalone demo exits 0 after showing the hold and repair. Reconcile every currency and resolve the source discrepancy before treating figures as decisions. The close cannot update a CRM or send a report.</p>
+<p>The <a href="docs/weekly.py">viewer builder</a> checks the standalone page against a deterministic replay. <code>python -I -B -S docs/weekly.py</code> checks the copy without writing.</p><p class="raw"><a href="docs/weekly.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
+<p>Start from a fresh copy of Weekly Close 0.3.0 with Python 3.12. Run <code>python -I -B -S try_case.py</code> from its root. Keep the first result, then vary one input in a separate fictional copy. Record the command, changed field, expected decision, actual decision and the evidence that would reverse it. Check both a refusal and its repair. Include the original deadline, currency and scope where relevant.</p>
+<p>Do not upload real records. The maintainer handles changes and releases. Read <a href="#doc-security">safe use and reporting</a> before sharing any reproduction.</p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-weekly-close">Safe use of Weekly Close</h1>
+<p>This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.</p>
+<p>A book can contain identifiable references, financial history and local sign-offs. Keep it out of source control. A local reviewer string is not proof of identity.</p>
+<h2 id="doc-security___report-a-concern">Report a concern</h2>
+<p>The maintainer is <strong>samuelgtm</strong>. Pause use of the affected copy. Record the edition, command, expected behavior and a minimal invented input. Keep security reports private. Use an established confidential channel with the maintainer if you already have one. If you do not, retain the report locally until a verified channel is available. No public inbox or response time is promised.</p>
+<p>If an output may have affected a real decision, notify the responsible system owner through your own approved process. A replay of this example cannot reverse an action in another system.</p>
+<h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<script>
+const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
+const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
+const index=pages.map((p,i)=>(items[i].textContent+' '+p.textContent).toLowerCase())
+function filter(){
+  const words=search.value.toLowerCase().trim().split(/\s+/)
+  items.forEach((item,i)=>{item.hidden=!words.every(w=>index[i].includes(w))})
+  document.querySelector('.nothing').hidden=items.some(el=>!el.hidden)
+}
+function setMenu(open){
+  aside.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  if(open) search.focus()
+}
+function display(focus){
+  const target=document.getElementById(location.hash.slice(1))||pages[0]
+  const here=target.closest('article')||pages[0]
+  setMenu(false)
+  if(search.value){search.value="";filter()}
+  items.forEach((a,i)=>{
+    pages[i].hidden=pages[i]!==here
+    if (pages[i]===here) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  if (focus) here.focus({preventScroll:true})
+  if(here===target) window.scrollTo(0,0)
+  else target.scrollIntoView()
+}
+search.addEventListener('input',filter)
+menu.addEventListener('click',()=>setMenu(!aside.classList.contains('open')))
+aside.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('open')){setMenu(false);menu.focus()}})
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if (link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname) display(true)
+})
+window.addEventListener('hashchange',()=>display(true))
+document.documentElement.classList.add('enhanced')
+display(false)
+</script></body></html>

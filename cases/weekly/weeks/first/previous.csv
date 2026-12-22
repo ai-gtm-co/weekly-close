@@ -1,0 +1,5 @@
+deal_id,stage,amount_minor,currency,close_date
+Q-9,qualified,4650001,USD,2026-11-19
+Q-11,discovery,99999,USD,2026-12-21
+E-7,qualified,210024,EUR,2026-12-01
+E-9,qualified,7519,EUR,2026-11-15

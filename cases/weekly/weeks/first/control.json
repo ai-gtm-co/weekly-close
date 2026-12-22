@@ -1,0 +1,39 @@
+{
+  "schema": "close-control/1",
+  "scope": "north",
+  "edition": "nov-13",
+  "steward": "finance",
+  "previous": {
+    "at": "2026-11-06T18:00:00Z",
+    "ids": [
+      "Q-9",
+      "Q-11",
+      "E-7",
+      "E-9"
+    ],
+    "complete": true,
+    "pages_expected": 1,
+    "pages_received": 1
+  },
+  "current": {
+    "at": "2026-11-13T18:00:00Z",
+    "ids": [
+      "Q-9",
+      "Q-11",
+      "Q-15",
+      "E-7"
+    ],
+    "complete": true,
+    "pages_expected": 1,
+    "pages_received": 1
+  },
+  "events": [
+    {
+      "deal": "Q-15",
+      "kind": "created",
+      "effective": "2026-11-10T18:00:00Z",
+      "proof": "creation-288"
+    }
+  ],
+  "decisions": []
+}

@@ -1,0 +1,44 @@
+{
+  "authority": "none",
+  "checks": [
+    "Previous and current cuts",
+    "Both opening and current definitions",
+    "Unresolved exposure by currency"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../weekly-close-input",
+    "python -I -B -S handoff.py --folder ../weekly-close-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "control.json": "cases/weekly/weeks/first/control.json",
+    "current.csv": "cases/weekly/weeks/first/current.csv",
+    "policy.json": "cases/weekly/weeks/first/policy.json",
+    "previous.csv": "cases/weekly/weeks/first/previous.csv"
+  },
+  "not_checked": [
+    "Prior close history and restatements",
+    "Source authenticity",
+    "Actual financial sign-off"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Explain the reporting change and business movement in a standalone weekly cut.",
+  "recovery": "Restore the complete roster, periods, stage definitions and evidence. Use the durable close workflow for a continuation.",
+  "reviewer": "Sales operations",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "weekly-close"
+}

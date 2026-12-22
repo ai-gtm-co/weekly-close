@@ -1,0 +1,22 @@
+{
+  "command": "python -I -B -S try_case.py --json",
+  "observed": {
+    "complete": "HOLD",
+    "definition": 180000,
+    "due": "2026-11-16T17:00:00Z",
+    "effectCount": 0,
+    "flows": {
+      "created": 550000,
+      "resized": -137701
+    },
+    "headline": 592299,
+    "heldEUR": 7519,
+    "missingPage": "UNVERIFIED",
+    "movement": 412299,
+    "nextOwner": "territory-ops",
+    "originalOwner": "sales-ops",
+    "revision": -10000,
+    "unit": "USD cents"
+  },
+  "sample": true
+}
