@@ -4,22 +4,11 @@
 
 **Sales operations** · Explain the reporting change and business movement in a standalone weekly cut.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · The headline adds $5,922.99. Under the opening rule, movement accounts for $4,122.99.
-
-The remaining $1,800 comes from the rule on the current cut. Under the new rule, $4,923 of movement plus $999.99 from the earlier cut gives the same headline. The $800.01 interaction explains why those paths differ. Keep the €75.19 exception in EUR.
-
-[Inspect the fictional decision](example-decision.json). Resolve each outstanding movement in its original currency before sign-off.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -46,6 +35,8 @@ Use a standalone initial cut with both exports, the comparison policy and an ind
 [See the changed decision](changed-decision.json) · Expected state `UNVERIFIED`.
 
 ## What to take to the meeting
+
+**Sales operations** — Compare `movement_old` with `movement_new` in each currency. Their difference is the interaction. Adding that difference again to a bridge that already reconciles will double count it.
 
 Choose the comparison rule and follow up open movement in each currency before signing the cut.
 
@@ -77,6 +68,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Restore the complete roster, periods, stage definitions and evidence. Use the durable close workflow for a continuation.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · The headline adds $5,922.99. Under the opening rule, movement accounts for $4,122.99.
+
+The remaining $1,800 comes from the rule on the current cut. Under the new rule, $4,923 of movement plus $999.99 from the earlier cut gives the same headline. The $800.01 interaction explains why those paths differ. Keep the €75.19 exception in EUR.
+
+[Inspect the fictional decision](example-decision.json). Resolve each outstanding movement in its original currency before sign-off.
 
 ## Local operating limits
 

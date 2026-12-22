@@ -1,5 +1,14 @@
 # Did the pipeline grow, or did the definition change?
 
+**Use this calculation to separate same-rule movement from a definition change.** Evaluate both snapshots under both rules. Keep each opportunity in the union, including those present in only one cut.
+
+| Run | Use when | Inspect |
+| --- | --- | --- |
+| Single-currency calculation below | You want to inspect the mechanics or verify a USD-only extract. | [Deal bridge](bridge.py) · [Independent SQL control](control.sql) |
+| [Close with a private folder](../../docs/bring-your-data.md) | You have a close population, currency controls and a previous and current export. | [Pipeline Diff](../../docs/pipeline-diff.md) · [Close editions](weeks) |
+
+A reporting rule can change which movements qualify. Walk from opening to closing totals along one path at a time. The interaction explains the difference between paths.
+
 From the checkout with Python 3.11+ and SQLite 3.37+, run the first two commands. The third is a deliberate hold with exit 3.
 
 ```sh
