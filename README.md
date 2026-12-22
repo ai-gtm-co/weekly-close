@@ -3,7 +3,7 @@
   <img src="docs/cover.svg" width="1200" alt="Weekly Close · Separate $4,122.99 of pipeline movement from a $1,800 reporting change. Fictional example.">
 </picture></h1>
 
-[**Start here**](#run-a-friday-close) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Close procedure](docs/weekly.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+[**Start here**](#run-a-friday-close) &nbsp; · &nbsp; [Pipeline Diff](docs/pipeline-diff.md) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Close procedure](docs/weekly.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
 
 **Pipeline grew by $5,922.99. How much survives last Friday’s reporting rule?** Compare the same deals under both rules, carry unresolved records forward and keep the signed numbers when a correction arrives.
 
