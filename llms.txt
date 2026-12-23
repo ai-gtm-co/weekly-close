@@ -15,3 +15,5 @@ From the project root, run python -I -B -S friday.py check WEEK --json before py
 ## Agent interface
 
 - [Run, compare and route decisions](docs/agent-run.md) with `python -I -B -S agent.py describe`. Read `state` before using any result.
+- [Task prompts and decision boundaries](docs/starter.md)
+- [Export templates and field meanings](docs/export-fields.md)

@@ -5,7 +5,7 @@
 
 **How much of this week’s pipeline change would survive last week’s rules?** Bring two CRM exports. Leave with a bridge for finance, a private queue for each owner and a record of what changed when a correction arrived.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your exports**](#use-your-own-data) &nbsp; · &nbsp; [Try the example](#try-the-friday-close) &nbsp; · &nbsp; [Read the operating guide](docs/friday.md) &nbsp; · &nbsp; [Inspect the calculation](cases/weekly/movement.py)
 
@@ -25,6 +25,20 @@ The EUR book has a different problem. A deal slipped past quarter end and anothe
 | Finance | [Aggregate brief](docs/friday/finance.html) and [numbers by currency](docs/friday/bridge.json) | Choose a consistent reporting basis and check exclusions. |
 | Sales operations | One private CSV per owner, with the original deadline and a stable reference | Find an exit, transfer or matching key before calling a missing deal lost. |
 | Data team | A [confirmed map](docs/friday/friday.json), source record numbers, deal-level movements and an edition fingerprint | Reproduce the review, correct a source and explain the difference. |
+
+## Can finance use this week’s movement?
+
+Fictional replay with one change to the input.
+
+| Current export | Roster matched | One row missing |
+| --- | --- | --- |
+| USD headline change | +$5,922.99 | Unknown |
+| EUR still open | €75.19 | Unknown |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+Under the current rules, deal movement accounts for $4,923 of the USD change. If an expected row disappears, recover the snapshot before explaining movement.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the pipeline route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#pipeline)
 
 ## Use your own data
 
