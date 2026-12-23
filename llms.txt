@@ -11,3 +11,7 @@
 Ask the operator to confirm scope, both cut times, stage meanings, amount scale, currency and date convention in Start.html. Require an independently supplied roster for both cuts. Do not derive control files from the population under review.
 
 From the project root, run python -I -B -S friday.py check WEEK --json before python -I -B -S friday.py run WEEK --json. Replace WEEK with the authorized private week folder. A successful check covers inputs only. Report the state and next step. Keep the raw rows, database, reviewer identity and per-owner files private. Never infer a loss from disappearance. Do not sign for a person, deliver reports, send messages or modify an external record. A hold survives acknowledgment.
+
+## Agent interface
+
+- [Run, compare and route decisions](docs/agent-run.md) with `python -I -B -S agent.py describe`. Read `state` before using any result.

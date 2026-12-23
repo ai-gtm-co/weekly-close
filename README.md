@@ -5,6 +5,8 @@
 
 **How much of this week’s pipeline change would survive last week’s rules?** Bring two CRM exports. Leave with a bridge for finance, a private queue for each owner and a record of what changed when a correction arrived.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your exports**](#use-your-own-data) &nbsp; · &nbsp; [Try the example](#try-the-friday-close) &nbsp; · &nbsp; [Read the operating guide](docs/friday.md) &nbsp; · &nbsp; [Inspect the calculation](cases/weekly/movement.py)
 
 ## What goes into the forecast call
