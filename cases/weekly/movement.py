@@ -45,8 +45,7 @@ def parse(path):
     return json.loads(local(path, 16 * 1024**2), object_pairs_hook=distinct)
 
 
-def read_week(folder, expected=None):
-    policy = parse(folder / "policy.json")
+def check_policy(policy):
     shape(policy, "schema scope edition follows restates reason previous current start end "
                   "owner due source revision stages old new synthetic")
     need(policy["schema"] == "weekly-cut/2" and type(policy["synthetic"]) is bool, "VERSION")
@@ -62,6 +61,12 @@ def read_week(folder, expected=None):
     for rule in ("old", "new"):
         include = keys(policy[rule])
         need(include and include <= stages and not include.intersection({"won", "lost"}), "RULE")
+    return stages
+
+
+def read_week(folder, expected=None):
+    policy = parse(folder / "policy.json")
+    stages = check_policy(policy)
     control = parse(folder / "control.json")
     shape(control, "schema scope edition steward previous current events decisions")
     need(control["schema"] == "close-control/1", "CONTROL_VERSION")
@@ -93,6 +98,12 @@ def read_week(folder, expected=None):
         snapshots[side] = rows
     need(type(control["events"]) is list and type(control["decisions"]) is list, "CONTROL_ROWS")
     book = dict(policy=policy, control=control, **snapshots)
+    owners = folder / "assignments.json"
+    if owners.exists() or owners.is_symlink():
+        mapping = parse(owners)
+        need(type(mapping) is dict and mapping.keys() <= (book["previous"].keys() | book["current"].keys())
+             and all(key(v) for v in mapping.values()), "ASSIGNMENTS")
+        book["assignments"] = mapping
     path = folder / "handoff.json"
     if path.exists() or expected is not None:
         verified(path.is_file() and not path.is_symlink(), "MISSING_BRIDGE")
@@ -106,6 +117,11 @@ def read_week(folder, expected=None):
                  "CHECK_MAP_EDITION")
         book["imported"] = dict(map_revision=key(handoff["map_revision"]),
                                 map_digest=handoff["map_digest"], normalized_digest=checksum(book))
+        if "source_digests" in handoff:
+            digests = handoff["source_digests"]
+            shape(digests, "previous current")
+            need(all(re.fullmatch("[a-f0-9]{64}", v) for v in digests.values()), "SOURCE_DIGEST")
+            book["imported"]["source_digests"] = digests
     return book
 
 
@@ -173,10 +189,14 @@ def movement(book):
                 reason = after[0]
             elif before[0] in ("won", "lost") and after[0] in old:
                 reason = "reopened"
-            elif before[3] <= p["end"] < after[3]:
+            elif p["start"] <= before[3] <= p["end"] < after[3]:
                 reason = "slipped_later"
-            elif after[3] <= p["end"] < before[3]:
+            elif p["start"] <= after[3] <= p["end"] < before[3]:
                 reason = "pulled_in"
+            elif after[3] < p["start"] <= before[3] <= p["end"]:
+                reason = "moved_before_window"
+            elif before[3] < p["start"] <= after[3] <= p["end"]:
+                reason = "entered_from_earlier"
             elif before[0] != after[0]:
                 reason = "reclassified"
             else:

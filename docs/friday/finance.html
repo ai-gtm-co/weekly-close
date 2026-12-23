@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Weekly Close · 2026-11-13 · HOLD</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#0e142a;--muted:#485460;--rule:#d5dcd9;--blue:#163fff;--green:#086352;--soft:#f1f4f3}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:0 clamp(18px,5vw,56px) 50px}
+header,.status,.units{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px}
+header{padding:24px 0;border-bottom:1px solid var(--ink);justify-content:space-between}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small,.units span,.status b,summary{font:500 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.045em}
+header span,small,.units span,.note,footer{color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,.units strong{font:400 clamp(42px,6.2vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+h1{margin:36px 0 9px}
+.date{color:var(--muted)}
+.status{padding:13px 16px;background:#fff4df;border-left:4px solid #91530c;margin:28px 0 12px}
+.status b{font-weight:700}
+.REVIEW{background:#edf6ef;border-color:var(--green)}
+.EXPLORATORY{border-color:#ac372c;color:#8a2216;background:#fff1e9}
+.meta,.split,.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px 5%}
+.meta{font-size:14px;border-top:1px solid var(--rule);margin-top:25px;padding:20px 0 30px}
+small{display:block;margin-bottom:6px}
+section{padding:25px 0 36px;border-top:2px solid var(--ink)}
+.units{align-items:baseline;gap:5px 16px}
+.units strong{color:var(--blue);font-size:clamp(32px,5vw,59px);overflow-wrap:anywhere}
+.units span{margin-left:auto}
+h2{font-size:30px;font-weight:600;letter-spacing:-.04em}
+.advice,.change,.warning{margin-top:13px}
+.warning{color:#80271c;font-weight:500}
+.split{margin:25px 0 16px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+h3,summary{padding:12px 0;border-top:1px solid var(--ink)}
+h3{font-size:18px;letter-spacing:-.03em;font-weight:600}
+.bar{display:grid;grid-template-columns:27% 1fr minmax(26%,max-content);gap:10px;align-items:center;padding:9px 0;font-size:14px;border-top:1px solid var(--rule)}
+.bar b{text-align:right;font-weight:500}
+.bar i{display:block;position:relative;height:16px;background:#eef1f0}
+.bar i span{display:block;position:absolute;height:100%;min-width:1px;background:var(--green)}
+.total i span{background:var(--blue)}
+.loss i span{background:#a83a2b}
+.unknown i span{background:repeating-linear-gradient(-45deg,#fbddd5 0 3px,#98331f 3px 5px)}
+.rule i span{background:#6b7593}
+.total,.total b{font-weight:650}
+table{font-size:14px;width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{font-weight:450;text-align:right;padding:8px 0 8px 7px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+th:first-child{text-align:left;padding-left:0}
+thead th{color:var(--muted);font-size:13px}
+td span{display:block;color:var(--muted);font-size:13px}
+.pair{background:var(--soft);padding:15px;font-size:13px;margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair b{display:block;font-size:clamp(17px,2.2vw,23px);font-weight:500;letter-spacing:-.035em;overflow-wrap:anywhere}
+.note,footer{margin-top:14px;font-size:13px;line-height:1.55}
+summary{cursor:pointer;color:var(--ink)}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+footer{padding:20px 0;border-top:1px solid var(--ink)}
+.overview{margin:22px 0;table-layout:auto}
+.overview caption{font-size:0;line-height:0}
+.overview td{font-size:16px;font-weight:535;letter-spacing:-.018em}
+.overview td:nth-child(4){color:var(--blue);font-weight:650}
+.overview a{color:var(--ink);font-weight:650;text-underline-offset:3px}
+.overview a:hover{color:var(--blue)}
+@media screen and (max-width:760px){
+.overview,.overview tbody,.overview tr,.overview th,.overview td{display:block}
+.overview thead{display:none}
+.overview th{border-top:1px solid var(--ink);padding-block:12px}
+.overview td{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 0}
+.overview td::before{content:attr(data-label);font-weight:450;color:var(--muted);font-size:13px;text-align:left}
+.overview tr+tr{margin-top:17px}
+}
+@media(max-width:820px){.split,.meta{grid-template-columns:minmax(0,1fr)}.units strong{flex-basis:100%}.units{align-items:center}.pair b{font-size:19px}}
+@media(max-width:520px){.bar{grid-template-columns:1fr auto;gap:5px}.bar i{grid-area:2/1/3/-1;height:10px}.bar b{overflow-wrap:anywhere}table{font-size:13px}.units strong{font-size:clamp(24px,7.7vw,37px)}header{padding:18px 0}h1{margin-top:26px}}
+@media print{.overview td,.overview th{font-size:9pt}.overview{margin:12px 0}.overview th,.overview td{padding-block:3px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;font-size:10pt}.split,.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.bar,td,th,.note,td span,.meta,footer{font-size:9pt}.bar{padding:4px 0}.units strong{font-size:25pt}.pair b{font-size:12pt}section+section{break-before:page}h1{font-size:28pt;margin-top:14px}section{padding:12px 0}.status{margin-top:12px}.meta{padding:12px 0;margin-top:14px}.split{margin-top:12px}.bar,.pair,tr,h3{break-inside:avoid}h3,summary{break-after:avoid}}
+</style></head>
+<body><main>
+<header><b>Weekly Close</b><span>Fictional rehearsal &nbsp; / &nbsp; Finance</span></header>
+<h1>Pipeline movement</h1>
+<p class="date">2026-11-06 at 18:00:00 UTC → 2026-11-13 at 18:00:00 UTC</p>
+<div class="status HOLD"><b>HOLD</b><span>Awaiting review</span></div>
+<p>0 carried in · 0 resolved · 1 still open. Review the private queues. A balanced bridge does not resolve missing records.</p>
+<table class="overview"><caption>Change by currency</caption><thead><tr><th>Currency</th><th scope="col">Same rule</th><th scope="col">Rule effect</th><th scope="col">Reported Δ</th><th scope="col">Closing</th><th scope="col">Open exposure</th></tr></thead><tbody><tr><th scope="row"><a href="#currency-EUR">EUR</a></th><td data-label="Same rule">−2,175.43</td><td data-label="Rule effect">0.00</td><td data-label="Reported Δ">−2,175.43</td><td data-label="Closing">0.00</td><td data-label="Open exposure">75.19</td></tr><tr><th scope="row"><a href="#currency-USD">USD</a></th><td data-label="Same rule">+4,122.99</td><td data-label="Rule effect">+1,800.00</td><td data-label="Reported Δ">+5,922.99</td><td data-label="Closing">52,423.00</td><td data-label="Open exposure">0.00</td></tr></tbody></table>
+<div class="meta"><div><small>Close date window</small>2026-10-01 through 2026-12-31<br>Included stages · 1 at open, 2 at close</div>
+<div><small>Population</small>4 opening rows · 4 closing rows<br>Both rosters match · Pages received 1 / 1 (opening / closing)</div></div>
+
+<section id="currency-EUR">
+<div class="units"><h2>EUR</h2><span>Reported change</span><strong>−2,175.43</strong></div>
+<p class="advice">Both constant-rule comparisons give the same movement.</p><p class="warning">1 open case · EUR 75.19 of gross exposure. 0 past due at this cut. Confirm the source evidence before calling this a gain or loss.</p>
+<div class="split"><div>
+<h3>What moved the balance?</h3>
+<div class="bar total"><span>Opening</span><i aria-hidden="true"><span style="left:0.00000%;width:100.00000%"></span></i><b>2,175.43</b></div><div class="bar unknown"><span>Missing at close</span><i aria-hidden="true"><span style="left:96.54367%;width:3.45633%"></span></i><b>−75.19</b></div><div class="bar loss"><span>Slipped past end</span><i aria-hidden="true"><span style="left:0.00000%;width:96.54367%"></span></i><b>−2,100.24</b></div><div class="bar rule"><span>Basis change</span><i aria-hidden="true"></i><b>0.00</b></div><div class="bar total"><span>Closing</span><i aria-hidden="true"></i><b>0.00</b></div>
+<p class="note">Opening rule for deal movements, then the closing rule on the final cut.
+Hatching marks a change without membership evidence. Residual 0.00.</p>
+</div><div>
+<h3>Hold the rule constant</h3>
+<table><thead><tr><th>Basis</th><th>Opening</th><th>Closing</th></tr></thead>
+<tbody><tr><th scope="row">First rule</th><td>2,175.43</td><td>0.00</td></tr>
+<tr><th scope="row">Last rule</th><td>2,175.43</td><td>0.00</td></tr>
+</tbody></table>
+<div class="pair"><div>First rule<b>−2,175.43</b></div><div>Last rule<b>−2,175.43</b></div></div>
+<p class="note">Interaction <b>0.00</b> is the gap between these changes.
+The bridge already balances. Do not add it again.</p>
+</div></div>
+<details open><summary>Included and excluded deals</summary>
+<table><thead><tr><th>Rows and value</th><th>Opening</th><th>Closing</th></tr></thead>
+<tbody><tr><th scope="row">In the reported figure</th><td>2<span>2,175.43</span></td><td>0<span>0.00</span></td></tr><tr><th scope="row">Outside dates</th><td>0<span>0.00</span></td><td>1<span>2,100.24</span></td></tr><tr><th scope="row">Already closed</th><td>0<span>0.00</span></td><td>0<span>0.00</span></td></tr><tr><th scope="row">Other stages</th><td>0<span>0.00</span></td><td>0<span>0.00</span></td></tr></tbody></table>
+<p class="note">Each deal appears once per cut. Exclude dates outside the window first, then closed deals,
+then stages outside that date’s rule. Amounts stay in EUR.</p></details>
+</section>
+<section id="currency-USD">
+<div class="units"><h2>USD</h2><span>Reported change</span><strong>+5,922.99</strong></div>
+<p class="advice">The closing rule adds 1,800.00 to the same-rule change.</p>
+<div class="split"><div>
+<h3>What moved the balance?</h3>
+<div class="bar total"><span>Opening</span><i aria-hidden="true"><span style="left:0.00000%;width:88.70154%"></span></i><b>46,500.01</b></div><div class="bar gain"><span>New deals</span><i aria-hidden="true"><span style="left:88.70154%;width:10.49158%"></span></i><b>+5,500.00</b></div><div class="bar loss"><span>Amount changes</span><i aria-hidden="true"><span style="left:96.56639%;width:2.62673%"></span></i><b>−1,377.01</b></div><div class="bar rule"><span>Basis change</span><i aria-hidden="true"><span style="left:96.56639%;width:3.43361%"></span></i><b>+1,800.00</b></div><div class="bar total"><span>Closing</span><i aria-hidden="true"><span style="left:0.00000%;width:100.00000%"></span></i><b>52,423.00</b></div>
+<p class="note">Opening rule for deal movements, then the closing rule on the final cut.
+Hatching marks a change without membership evidence. Residual 0.00.</p>
+</div><div>
+<h3>Hold the rule constant</h3>
+<table><thead><tr><th>Basis</th><th>Opening</th><th>Closing</th></tr></thead>
+<tbody><tr><th scope="row">First rule</th><td>46,500.01</td><td>50,623.00</td></tr>
+<tr><th scope="row">Last rule</th><td>47,500.00</td><td>52,423.00</td></tr>
+</tbody></table>
+<div class="pair"><div>First rule<b>+4,122.99</b></div><div>Last rule<b>+4,923.00</b></div></div>
+<p class="note">Interaction <b>+800.01</b> is the gap between these changes.
+The bridge already balances. Do not add it again.</p>
+</div></div>
+<details open><summary>Included and excluded deals</summary>
+<table><thead><tr><th>Rows and value</th><th>Opening</th><th>Closing</th></tr></thead>
+<tbody><tr><th scope="row">In the reported figure</th><td>1<span>46,500.01</span></td><td>3<span>52,423.00</span></td></tr><tr><th scope="row">Outside dates</th><td>0<span>0.00</span></td><td>0<span>0.00</span></td></tr><tr><th scope="row">Already closed</th><td>0<span>0.00</span></td><td>0<span>0.00</span></td></tr><tr><th scope="row">Other stages</th><td>1<span>999.99</span></td><td>0<span>0.00</span></td></tr></tbody></table>
+<p class="note">Each deal appears once per cut. Exclude dates outside the window first, then closed deals,
+then stages outside that date’s rule. Amounts stay in USD.</p></details>
+</section>
+<footer>Amounts are in the currency shown. No conversion or cross-currency total. Gross exposure sums individual
+open questions and can include earlier weeks. It is separate from this period’s movement.
+This aggregate contains sensitive financial information. A local review records a decision and grants no authority.</footer>
+</main></body></html>

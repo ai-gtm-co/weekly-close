@@ -10,3 +10,11 @@ node_modules/
 private/
 exports-local/
 .DS_Store
+friday.json
+review/
+reviewed/
+preview/
+dispatch.csv
+queue-*.csv
+# The one checked-in plan has only the fictional rehearsal mapping.
+!docs/friday/friday.json

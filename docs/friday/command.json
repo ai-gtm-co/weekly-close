@@ -1,0 +1,54 @@
+{
+  "schema": "friday-commands/1",
+  "entrypoint": "python -I -B -S friday.py",
+  "runtime": "Python 3.12, standard library",
+  "authority": "none",
+  "external_actions": 0,
+  "week": "Private directory outside the project. Each parent book.sqlite covers one scope, source and reporting period.",
+  "requires": [
+    "Authorized, pseudonymous exports at two distinct UTC cuts",
+    "Operator-confirmed friday.json bound to the SHA-256 of each source",
+    "Independent control.json or control CSVs for a reviewable result"
+  ],
+  "example_plan": "friday.json",
+  "inputs": {
+    "previous": "previous.csv",
+    "current": "current.csv",
+    "plan": "friday.json",
+    "control_options": [
+      ["control.json"],
+      ["control/coverage.csv", "control/previous.csv", "control/current.csv"]
+    ],
+    "optional_control_csv": ["control/events.csv", "control/decisions.csv"]
+  },
+  "argv": {
+    "check": ["python", "-I", "-B", "-S", "friday.py", "check", "WEEK", "--json"],
+    "run": ["python", "-I", "-B", "-S", "friday.py", "run", "WEEK", "--json"]
+  },
+  "file_overrides": ["--previous", "PREVIOUS_PATH", "--current", "CURRENT_PATH"],
+  "stdout": "friday-command/1",
+  "exit_states": {
+    "0": ["STAGED", "CHECKED", "REVIEW"],
+    "2": ["INVALID"],
+    "3": ["HOLD"],
+    "4": ["EXPLORATORY", "UNVERIFIED"],
+    "5": ["UNAVAILABLE"]
+  },
+  "outputs": {
+    "preview_only": "preview/close.html",
+    "aggregate": "review/finance/bridge.json",
+    "report": "review/finance/close.html",
+    "private_manifest": "review/private/manifest.json",
+    "private_assignment_index": "review/private/dispatch.csv",
+    "private_join": "review/private/trace.csv",
+    "private_receipt": "review/private/receipt.json",
+    "private_owner_files": "review/sellers/queue-*.csv"
+  },
+  "disposition": [
+    "Run check before run. A successful check validates inputs only.",
+    "Return state, counts and the next evidence request without source values or private identifiers.",
+    "Withhold sign-off for previews, conflicts, invalid inputs and missing storage.",
+    "Leave holds open until a steward supplies evidence. Acknowledgment does not resolve them.",
+    "A human controls review, routing and any downstream action. Never send, sign, write to a CRM or post an operating report."
+  ]
+}

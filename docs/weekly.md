@@ -1,5 +1,7 @@
 # Run a second Friday close
 
+Use [the guided export workflow](friday.md) for ordinary CSVs. This page covers normalized folders and direct access to the local ledger.
+
 A reporting owner needs to know what changed, what the team is counting and which exceptions still belong to somebody. Open [Weekly-Close.html](../Weekly-Close.html) locally for a complete rehearsal. Everything on the page comes from the [three input folders](../cases/weekly/weeks). No account or sibling project is needed.
 
 ## Compare the same pipeline under two rules

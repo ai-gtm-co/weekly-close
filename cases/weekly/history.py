@@ -86,6 +86,7 @@ def sign(path, edition, reviewer, fingerprint, at, ack):
         need(not report["signoff"] and report["fingerprint"] == fingerprint, "CHECK_EDITION")
         need(key(reviewer) not in (policy["owner"], policy["source"]) and stamp(at) >= policy["current"],
              "INDEPENDENT_SIGNOFF")
+        need(all(reviewer != item["owner"] for item in report["open"]), "INDEPENDENT_SIGNOFF")
         need(ack or not report["open"], "ACKNOWLEDGE_OPEN_ITEMS")
         db.execute("INSERT INTO signoff VALUES(?,?,?,?,?)",
                    (edition, reviewer, at, fingerprint, len(report["open"])))
@@ -149,12 +150,13 @@ def carry(book, previous, pending):
             outstanding[issue] = dict(outstanding[issue], **item)
         else:
             verified(issue not in changed, "UNRESOLVED_RESTATEMENT")
-            outstanding[issue] = dict(item, id=issue, owner=p["owner"], due=p["due"],
+            owner = book.get("assignments", {}).get(item["deal"], p["owner"])
+            outstanding[issue] = dict(item, id=issue, owner=owner, due=p["due"],
                                       opened=p["current"], revision=p["revision"], decisions=[])
     return sorted(outstanding.values(), key=lambda row: (row["due"], row["id"])), resolved
 
 
-def record(book, path):
+def record(book, path, *, require_review=False):
     p = book["policy"]
     summary, trace, pending = movement(book)
     identity = checksum(book)
@@ -172,6 +174,12 @@ def record(book, path):
             return dict(existing[1], replay=True)
         last = load(db)
         previous, balances = roll(book, last)
+        if last and require_review:
+            verified(last[1]["signoff"] or p["restates"], "REVIEW_PREVIOUS_CLOSE")
+            old_map = last[1].get("imported")
+            new_map = book.get("imported")
+            if old_map and new_map and old_map["map_revision"] == new_map["map_revision"]:
+                verified(old_map["map_digest"] == new_map["map_digest"], "REVISE_CHANGED_MAP")
         items, resolved = carry(book, previous, pending)
         restated = {c: summary.get(c, {}).get("current_new", 0) - balances.get(c, 0)
                     for c in sorted(set(summary) | balances.keys())} if p["restates"] else {}

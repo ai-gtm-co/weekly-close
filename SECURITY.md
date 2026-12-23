@@ -1,8 +1,16 @@
 # Safe use of Weekly Close
 
-This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.
+This local tool has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.
 
 A book can contain identifiable references, financial history and local sign-offs. Keep it out of source control. A local reviewer string is not proof of identity.
+
+## Protect an operating close
+
+Use approved local storage and independent access controls. Review the source code before opening the mapper. Disable untrusted browser extensions. Keep original exports, maps, output folders, download history and the SQLite book under the organization’s retention policy. The mapper reads files locally and needs no network connection. Check your browser’s save destination before processing a private plan.
+
+The finance file contains sensitive aggregates. A small population may let someone infer an individual opportunity. Review disclosure risk before sharing any subset. The dispatch list, proof keys, per-owner files and private receipt contain linkable identifiers. A separate file per owner provides organization only. It cannot enforce access rights or confirm the recipient. Treat identifier columns as text when opening CSVs.
+
+The command checks the saved source digests, independent controls and review file hashes. Those checks detect ordinary drift. People with write access to the same storage can replace the files and database. Keep independent source evidence and actual approvals under separate custody. Use the [operating procedure](docs/friday.md) for quotas, covered fields and recovery.
 
 ## Report a concern
 

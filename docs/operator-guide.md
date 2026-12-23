@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Book and SQL commands](weekly.md) · [Open the weekly viewer locally](../Weekly-Close.html)
 
+[Map two ordinary exports](friday.md) to produce an aggregate brief and private seller queues. The standalone decision below covers one cut.
+
 **Decision owner** — Revenue operations prepares the cut. Finance confirms the reporting basis. The assigned operator owns each exception across weeks until evidence resolves it. An acknowledgment of the report does not close an exception.
 
 ## Build the bridge yourself

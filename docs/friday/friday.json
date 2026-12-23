@@ -1,0 +1,83 @@
+{
+  "policy": {
+    "current": "2026-11-13T18:00:00Z",
+    "due": "2026-11-16T17:00:00Z",
+    "edition": "nov-13",
+    "end": "2026-12-31",
+    "follows": null,
+    "new": [
+      "qualified",
+      "discovery"
+    ],
+    "old": [
+      "qualified"
+    ],
+    "owner": "sales-ops",
+    "previous": "2026-11-06T18:00:00Z",
+    "reason": null,
+    "restates": null,
+    "revision": "book-1",
+    "schema": "weekly-cut/2",
+    "scope": "north",
+    "source": "pipeline",
+    "stages": [
+      "discovery",
+      "qualified",
+      "won",
+      "lost"
+    ],
+    "start": "2026-10-01",
+    "synthetic": true
+  },
+  "profile": {
+    "fixed_currency": null,
+    "headers": {
+      "current": [
+        "Record ID",
+        "Deal stage",
+        "Amount",
+        "Currency",
+        "Close date",
+        "Owner ID"
+      ],
+      "previous": [
+        "Record ID",
+        "Deal stage",
+        "Amount",
+        "Currency",
+        "Close date",
+        "Owner ID"
+      ]
+    },
+    "map": {
+      "aliases": {},
+      "columns": {
+        "amount": "Amount",
+        "close": "Close date",
+        "currency": "Currency",
+        "id": "Record ID",
+        "status": "Deal stage"
+      },
+      "confirmed": true,
+      "decimal": ".",
+      "grouping": ",",
+      "revision": "map-1",
+      "schema": "pipeline-map/1",
+      "stages": {
+        "Closed lost": "lost",
+        "Closed won": "won",
+        "Discovery": "discovery",
+        "Proposal sent": "qualified"
+      },
+      "time": "calendar-date"
+    },
+    "owner": "Owner ID",
+    "scale": "major",
+    "separator": ","
+  },
+  "schema": "friday-plan/1",
+  "snapshots": {
+    "current": "b22f5c8fbea6a8643c24892798b43c0633e0e75c88d50255f8674df6bf410773",
+    "previous": "87f48f5d15eac254085555bd41bbf555d55b4f49d93701907498709b077850fd"
+  }
+}

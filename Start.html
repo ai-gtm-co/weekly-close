@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Weekly Close · Prepare a local review</title>
+<link rel="stylesheet" href="docs/design/fonts.css">
+<link rel="stylesheet" href="docs/friday/start.css">
+<script src="docs/friday/exports.js" defer></script>
+<script src="docs/friday/start.js" defer></script>
+</head>
+<body>
+<header><div class="shell brand">
+<a class="wordmark" href="Start.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 13h6v16H1zM9 6h6v7H9zM17 6h6v4h-6zM25 10h6v19h-6z"/></svg>Weekly Close</a>
+<span class="maker">ai-gtm.co</span>
+<nav><a href="docs/friday/finance.html">Sample brief</a><a href="Handbook.html">Handbook</a></nav>
+</div></header>
+<main class="shell">
+<noscript>This local mapper needs JavaScript. The Python commands also work directly with a confirmed plan.</noscript>
+<ol id="rail" aria-label="Setup progress">
+<li><button type="button" data-step="0" aria-current="step"><span>01</span>Exports</button></li>
+<li><button type="button" data-step="1" disabled><span>02</span>Fields</button></li>
+<li><button type="button" data-step="2" disabled><span>03</span>Rules</button></li>
+<li><button type="button" data-step="3" disabled><span>04</span>Review</button></li>
+</ol>
+<form id="setup" autocomplete="off" spellcheck="false" novalidate>
+<section id="files">
+<div class="intro">
+<div><p class="kicker">Pipeline review &nbsp; / &nbsp; Local files</p>
+<h1 tabindex="-1">Start with two exports.</h1>
+<p class="lead">Compare this week’s pipeline with the last cut. Separate real movement from a change in what counts.</p></div>
+<figure class="example">
+<figcaption>Example &nbsp; / &nbsp; USD
+<a href="docs/friday/finance.html">Read the brief <span aria-hidden="true">↗</span></a></figcaption>
+<div class="strip" aria-hidden="true"><i></i><i></i></div>
+<dl><div><dt>Same rule</dt><dd>+4,122.99</dd></div><div><dt>Rule change</dt><dd>+1,800.00</dd></div><div><dt>Reported</dt><dd>+5,922.99</dd></div></dl>
+</figure></div>
+<div class="twins">
+<div class="file"><label for="previous"><span>01</span>Opening export</label>
+<p>The complete earlier cut, including closed deals.</p>
+<input id="previous" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" required>
+<p class="file-state" id="previous-state" aria-live="polite"></p></div>
+<div class="file"><label for="current"><span>02</span>Closing export</label>
+<p>The same population rules at the later cut.</p>
+<input id="current" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" required>
+<p class="file-state" id="current-state" aria-live="polite"></p></div>
+</div>
+<div class="options">
+<label>Columns separated by<select id="separator"><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label>
+<label>Review type<select id="kind"><option value="first">First close</option><option value="next">Next week</option><option value="correction">Correct the last cut</option><option value="new">New book with a saved map</option></select></label>
+<div id="reuse" hidden><label for="prior">Previous friday.json</label><input id="prior" type="file" accept=".json"></div>
+</div>
+<p class="hint">Use authorized UTF-8 files with opaque deal and owner IDs. Keep private notes out. Each export can have up to 100,000 records and 32 MiB. Choose both exports locally. Nothing is uploaded.</p>
+</section>
+<section id="mapping" hidden>
+<p class="kicker">02 &nbsp; / &nbsp; Read the source</p><h1 tabindex="-1">Match the fields.</h1>
+<p class="lead">Each field needs the same heading in both cuts. Check the suggestions against the original exports.</p>
+<div id="headers" class="readout"></div>
+<h2>Columns to keep</h2>
+<div id="columns" class="fields"></div>
+<div id="one-currency" hidden><label>Single currency for both exports<select id="fixed"><option value="">Choose a currency</option><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option></select></label></div>
+<h2>How to read the values</h2>
+<div class="fields">
+<label>Amount scale<select id="scale" required><option value="">Choose the unit</option><option value="major">Major units · 125.50</option><option value="minor">Hundredths · 12550</option></select></label>
+<label>Decimal mark<select id="decimal"><option value=".">Point</option><option value=",">Comma</option></select></label>
+<label>Thousands separator<select id="grouping"><option value="">None</option><option value=",">Comma</option><option value=".">Point</option><option value=" ">Space</option></select></label>
+<label>Close date<select id="time" required><option value="">Choose the format</option><option value="calendar-date">YYYY-MM-DD</option><option value="mdy">MM/DD/YYYY</option><option value="dmy">DD/MM/YYYY</option><option value="utc-date">Timestamp to UTC date</option></select></label>
+<label>Map revision<input id="map-revision" value="map-1" required maxlength="80"></label>
+</div>
+<div class="readout" id="quality" aria-live="polite"></div>
+<p class="hint">An amount needs a currency even when it is zero. Use the single-currency option only if both files have the same known currency. Save a new map revision after any change.</p>
+</section>
+<section id="rules" hidden>
+<p class="kicker">03 &nbsp; / &nbsp; Scope and timing</p><h1 tabindex="-1">Define the comparison.</h1>
+<p class="lead">Use both snapshots for both rules. Keep closed stages outside the open pipeline.</p>
+<div id="stage-list"></div>
+<p class="hint">Use stable lowercase stage codes. Map equivalent labels to the same code and rule. A saved label with zero rows can still be part of the definition.</p>
+<h2>When did the data change?</h2>
+<div class="fields">
+<label>Opening cut · UTC<input type="datetime-local" step="1" id="before" required></label>
+<label>Closing cut · UTC<input type="datetime-local" step="1" id="after" required></label>
+<label>Evidence due · UTC<input type="datetime-local" step="1" id="due" required></label>
+<label>First close date · inclusive<input type="date" id="start" required></label>
+<label>Last close date · inclusive<input type="date" id="end" required></label>
+</div>
+<h2>Identify this edition</h2>
+<p class="hint">Use short keys. Begin with a letter or digit. Dots, hyphens and underscores are also allowed. Omit names, emails and account details.</p>
+<div class="fields">
+<label>Scope<input id="scope" placeholder="north" maxlength="80" required></label>
+<label>Source<input id="source" value="pipeline" maxlength="80" required></label>
+<label>Default owner<input id="owner" value="sales-ops" maxlength="80" required></label>
+<label>Edition<input id="edition" placeholder="nov-13" maxlength="80" required></label>
+<label>Source revision<input id="revision" placeholder="book-1" maxlength="80" required></label>
+<label>Data use<select id="use" required><option value="">Confirm the source</option><option value="real">Authorized operating data</option><option value="sample">Fictional rehearsal</option></select></label>
+<label id="why" hidden>Correction reason<input id="reason" maxlength="80" placeholder="corrected-amount"></label>
+</div>
+</section>
+<section id="confirm" hidden>
+<p class="kicker">04 &nbsp; / &nbsp; Final check</p><h1 tabindex="-1">Review the plan.</h1>
+<p class="lead">The command checks the original file bytes, reconciles each deal and keeps the seller queues separate.</p>
+<div id="recap"></div>
+<label class="check"><input type="checkbox" id="approved"><span>I checked both headers, stage meanings, amount scale, currency and reporting cutoffs against the source.</span></label>
+<h2>Run the close privately</h2>
+<ol class="how">
+<li>Save <code>friday.json</code> in a private week folder outside this project. It contains your field map and dates. Keep it out of shared downloads.</li>
+<li>Use <code>previous.csv</code> and <code>current.csv</code> there, or pass their paths separately. Ask a steward for <code>control.json</code> or the <code>control</code> folder. Missing controls limit the result to an exploratory preview.</li>
+<li>From the extracted project, replace the example week with yours and run this command with Python 3.12.</li>
+</ol>
+<pre><code>python -I -B -S friday.py run ../quarter/week-1</code></pre>
+<p class="hint">Review the finance copy in <code>review/finance</code> and the dispatch list in <code>review/private</code>. Keep the book and the entire week folder private.</p>
+</section>
+<div id="notice" role="alert" tabindex="-1" hidden></div>
+<div class="actions">
+<button type="button" id="back" hidden>Back</button>
+<span id="footnote">Both files stay on this device.</span>
+<button type="submit" id="next">Match fields <span aria-hidden="true">→</span></button>
+</div>
+</form>
+</main>
+<footer class="shell"><span>Local review · No CRM writes or sends</span><a href="Weekly-Close.html">Explore three fictional weeks</a></footer>
+</body></html>

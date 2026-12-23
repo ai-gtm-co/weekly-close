@@ -3,103 +3,76 @@
   <img src="docs/cover.svg" width="1200" alt="Weekly Close · Separate pipeline movement from reporting rule changes.">
 </picture></h1>
 
-**Explain the change between two pipeline reviews without mixing deal movement and reporting policy.** Compare both snapshots under each definition, keep currencies separate and carry unresolved deals into the next close.
+**How much of this week’s pipeline change would survive last week’s rules?** Bring two CRM exports. Leave with a bridge for finance, a private queue for each owner and a record of what changed when a correction arrived.
 
-[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Pipeline Diff](docs/pipeline-diff.md) &nbsp; · &nbsp; [Bridge calculation](cases/weekly/bridge.py)
+[**Use your exports**](#use-your-own-data) &nbsp; · &nbsp; [Try the example](#try-the-friday-close) &nbsp; · &nbsp; [Read the operating guide](docs/friday.md) &nbsp; · &nbsp; [Inspect the calculation](cases/weekly/movement.py)
 
-| A bridge for the forecast call | What to expect |
-| --- | --- |
-| **Bring** | Previous and current deal snapshots, the two stage definitions and an independent control for the review population. |
-| **Read** | A pipeline bridge by currency, the interaction between movement and scope, and exceptions that still need evidence. |
-| **Sales operations** | Choose the reporting basis with finance. Preserve the signed close when a corrected export arrives. |
+## What goes into the forecast call
 
-## What changed under each rule
-
-In the fictional USD book, the headline rose $5,922.99. Under the opening rule, $4,122.99 survives the comparison.
+The fictional USD headline rose **5,922.99**. Using the opening rule for both dates explains **4,122.99**. The team started counting discovery at close, adding **1,800.00**.
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
   <img src="docs/decision.svg" width="940" alt="Created $5,500. Resized by minus $1,377.01. Movement at the opening rule is $4,122.99. Discovery adds $1,800. Fictional example.">
 </picture>
 
-[Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
+The EUR book has a different problem. A deal slipped past quarter end and another **€75.19** disappeared from the file. The bridge balances. The missing record still needs an owner and evidence.
 
-Open [Weekly-Close.html](Weekly-Close.html) from the extracted folder. Choose **Same opening rule** and follow **E-9** into the next edition.
-
-| Question | Answer from the fictional close |
-| --- | ---: |
-| What changed under the original rule? | +$5,500 created, −$1,377.01 resized |
-| What remains on the original basis? | +$4,122.99 |
-| What came from including discovery at close? | +$1,800.00 |
-| What would the new rule show in both weeks? | +$4,923.00 |
-
-The two constant-rule measurements answer different questions. Pick a basis before discussing growth. Keep the €75.19 disappearance separate from the dollar bridge.
+| Reader | What they receive | Decision |
+| --- | --- | --- |
+| Finance | [Aggregate brief](docs/friday/finance.html) and [numbers by currency](docs/friday/bridge.json) | Choose a consistent reporting basis and check exclusions. |
+| Sales operations | One private CSV per owner, with the original deadline and a stable reference | Find an exit, transfer or matching key before calling a missing deal lost. |
+| Data team | A [confirmed map](docs/friday/friday.json), source record numbers, deal-level movements and an edition fingerprint | Reproduce the review, correct a source and explain the difference. |
 
 ## Use your own data
 
-Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+Use **the current main branch**, Python 3.12 and a private local folder. Extract the entire project. HTML links on GitHub show the source. Open the files on your computer to use the tools. No installation, service or CRM credentials are needed.
+
+1. Put two authorized exports in a new private week folder outside the project. Keep the names `previous.csv` and `current.csv` or [pass the original paths](docs/friday.md#use-the-original-filenames).
+2. Open [Start.html](Start.html) locally. Choose both files and check the field suggestions, amount scale, time convention and stage rules. Save `friday.json` beside your exports.
+3. Obtain the [independent controls](docs/friday.md#verify-the-population) and run the command from the project root. Replace the example folder with yours.
 
 ~~~sh
-python -I -B -S handoff.py --init ../weekly-close-input
-python -I -B -S handoff.py --folder ../weekly-close-input
+python -I -B -S friday.py run ../quarter/week-1
 ~~~
 
-Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+Open `review/finance/close.html`. Check `review/private/dispatch.csv` before routing a single owner’s file. Keep the complete review private. If controls are absent you get an **exploratory preview** without a ledger entry or sign-off. Conflicting controls stop the comparison.
 
-**Read the result.** Compare `movement_old` with `movement_new` in each currency. Their difference is the interaction. Adding that difference again to a bridge that already reconciles will double count it.
+[Blank export header](docs/friday/export.csv) · [Control templates](docs/friday/control) · [Supported inputs and limits](docs/friday.md#check-the-fields) · [Corrections and carryover](docs/friday.md#run-the-next-week)
 
-[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+## Try the Friday close
 
-## Review a folder
-
-The folder command uses fictional inputs for this run. The headline adds $5,922.99. Under the opening rule, movement accounts for $4,122.99.
+These commands create a fictional three-edition book in a new sibling folder and run the first cut.
 
 ~~~sh
-python -I -B -S handoff.py --example
+python -I -B -S friday.py demo ../friday-lab
+python -I -B -S friday.py run ../friday-lab/first
 ~~~
 
-Expect `HOLD` and exit 3. Resolve each outstanding movement in its original currency before sign-off.
+Expect `HOLD` and exit 3. Open `../friday-lab/first/review/finance/close.html` and compare the USD rows. In `review/sellers/queue-001.csv`, look for the outstanding EUR item. [Follow its transfer and the USD correction](docs/friday.md#record-a-review).
 
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+| USD basis | Opening | Closing | Movement |
+| --- | ---: | ---: | ---: |
+| Qualified on both dates | 46,500.01 | 50,623.00 | +4,122.99 |
+| Qualified and discovery on both dates | 47,500.00 | 52,423.00 | +4,923.00 |
+| Opening rule then closing rule | 46,500.01 | 52,423.00 | +5,922.99 |
 
-## Run a Friday close
+The two constant-rule changes differ by **800.01**. That interaction is already reflected in the bridge. Adding it again would overstate the headline.
 
-From the project root, use Python 3.12 to run the fictional case locally.
+## Choose an entry point
 
-~~~sh
-python -I -B -S try_case.py
-~~~
+| When you have | Where to start |
+| --- | --- |
+| Ordinary exports and a question from finance | [Local mapper](Start.html) · [Run guide](docs/friday.md) · [Command contract for agents](docs/friday/command.json) |
+| A normalized folder for a single decision | [Use the standalone input contract](docs/bring-your-data.md) · [Decision schema](docs/decision.schema.json) |
+| A prepared book or warehouse | [Ledger and read-only SQL views](docs/weekly.md) · [Independent SQL check](cases/weekly/control.sql) |
+| A few minutes to explore the math | [Compare both rules locally](Weekly-Close.html) · [Explore three decisions](Review.html) · [Pipeline Diff](docs/pipeline-diff.md) |
+| A discrepancy to investigate | [Replay the three editions](try_friday.py) · [Reproduce a discrepancy](CONTRIBUTING.md) |
 
-The [exercise](try_case.py) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
-
-## Give Friday’s exception to another person
-
-```sh
-python -B -m cases.weekly.close --demo
-```
-
-1. **nov-13** records the gap against Sales Operations. Finance acknowledges it at sign-off.
-2. **nov-20** transfers the same item to Territory Operations. The original deadline of 16 November at 17:00 UTC stays attached.
-3. **nov-20-b** is a separate correction. The $100 reduction leaves the earlier signed edition available for comparison.
-
-The demo exits successfully after reproducing the holds. A missing page in a new import exits 4. Recover the full export and rerun before quoting a total.
-
-## Run another close
-
-Start with [two sales exports, the policy and a separate roster](docs/weekly.md). Use a new local database outside source control. Choose the time window, reporting owner, stage mapping, currency and evidence for each change. The reporting owner must sign each edition separately. A local signature records a claim and cannot authenticate the person.
-
-[Check the SQL at deal grain](cases/weekly/control.sql) · [Understand the four measurements](cases/weekly/README.md) · [Inspect the three editions](cases/weekly/weeks)
-
-## In the next review
-
-Reconcile headline minus movement minus rule effect by currency. Track unresolved items beside the bridge. A zero residual can coexist with an unresolved deal.
-
-[Compare both results and prepare the owner’s decision note](docs/decision-note.md)
-
-Archive the decisions managers actually saw. [Forecast Backtest](https://github.com/ai-gtm-co/forecast-backtest) needs scores frozen at each selection date and outcomes that came later.
+For a normalized sample, `python -I -B -S handoff.py --example` returns the same unresolved item. The operating commands record local decisions only. A review cannot update a CRM, contact a seller or authenticate a person.
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. See the [rights notice](LICENSE). This edition adds no project-wide open-source license. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+All published records are fictional. The guided import is on main. The tagged `v0.3.0` edition retains its original commands. Read the [rights notice](LICENSE) and [safe use guide](SECURITY.md). This project has no project-wide open-source license.
 
-[Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
+[Search the handbook locally](Handbook.html) · [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)

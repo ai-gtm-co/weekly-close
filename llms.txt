@@ -1,12 +1,13 @@
 # Weekly Close
 
-> Explain the reporting change and business movement in a standalone weekly cut.
+> Reconcile two pipeline cuts by currency, isolate definition changes and assign unresolved deals locally.
 
-## Local use
+- [Operator procedure](docs/friday.md) explains the required independent evidence, field choices and limits.
+- [Command contract](docs/friday/command.json) lists private paths, exit codes and outputs for ordinary CRM exports.
+- [Fictional plan](docs/friday/friday.json) shows the plan shape. Never apply its clocks, digests, stage rules or data-use declaration to another source.
+- [Existing normalized workflow](workflow.json) and [decision schema](docs/decision.schema.json) describe handoff.py.
+- [Safe use](SECURITY.md) covers authorized processing, review and reporting.
 
-- [Operating contract](workflow.json) lists files, parameters, commands and outcomes.
-- [Private input guide](docs/bring-your-data.md) explains how to replace the fictional example.
-- [Decision output](docs/decision.schema.json) describes the result.
-- [Use and reporting](SECURITY.md) gives the privacy boundary.
+Ask the operator to confirm scope, both cut times, stage meanings, amount scale, currency and date convention in Start.html. Require an independently supplied roster for both cuts. Do not derive control files from the population under review.
 
-Run python -I -B -S handoff.py --example from the complete repository root. The program makes no external calls. The result has no authority. Never signal success on missing input, a business hold or an unverified source. A person must review each proposed change.
+From the project root, run python -I -B -S friday.py check WEEK --json before python -I -B -S friday.py run WEEK --json. Replace WEEK with the authorized private week folder. A successful check covers inputs only. Report the state and next step. Keep the raw rows, database, reviewer identity and per-owner files private. Never infer a loss from disappearance. Do not sign for a person, deliver reports, send messages or modify an external record. A hold survives acknowledgment.

@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Operator guide](operator-guide.md) · [Workflow contract](../workflow.json) · [Decision schema](decision.schema.json)
 
+Have ordinary CRM exports? [Match your headings and run a weekly book](friday.md). This page covers the normalized single-cut command.
+
 **Sales operations** · Explain the reporting change and business movement in a standalone weekly cut.
 
 [Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)

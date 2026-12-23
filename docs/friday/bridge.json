@@ -1,0 +1,105 @@
+{
+  "authority": "none",
+  "brought_forward": 0,
+  "by_currency": {
+    "EUR": {
+      "current_new": 0,
+      "current_old": 0,
+      "definition_current": 0,
+      "definition_previous": 0,
+      "exposure_minor": 7519,
+      "flows": {
+        "slipped_later": -210024,
+        "unexplained_out": -7519
+      },
+      "headline": -217543,
+      "interaction": 0,
+      "movement_new": -217543,
+      "movement_old": -217543,
+      "open": 1,
+      "overdue": 0,
+      "population": {
+        "current": {
+          "outside": 1,
+          "outside_minor": 210024
+        },
+        "previous": {
+          "included": 2,
+          "included_minor": 217543
+        }
+      },
+      "previous_new": 217543,
+      "previous_old": 217543,
+      "prior_closing": null,
+      "residual": 0,
+      "restatement_delta": null,
+      "row_counts": {
+        "slipped_later": 1,
+        "unexplained_out": 1
+      }
+    },
+    "USD": {
+      "current_new": 5242300,
+      "current_old": 5062300,
+      "definition_current": 180000,
+      "definition_previous": 99999,
+      "exposure_minor": 0,
+      "flows": {
+        "created": 550000,
+        "resized": -137701
+      },
+      "headline": 592299,
+      "interaction": 80001,
+      "movement_new": 492300,
+      "movement_old": 412299,
+      "open": 0,
+      "overdue": 0,
+      "population": {
+        "current": {
+          "included": 3,
+          "included_minor": 5242300
+        },
+        "previous": {
+          "included": 1,
+          "included_minor": 4650001,
+          "other_stage": 1,
+          "other_stage_minor": 99999
+        }
+      },
+      "previous_new": 4750000,
+      "previous_old": 4650001,
+      "prior_closing": null,
+      "residual": 0,
+      "restatement_delta": null,
+      "row_counts": {
+        "created": 1,
+        "resized": 2
+      }
+    }
+  },
+  "correction": false,
+  "current": "2026-11-13T18:00:00Z",
+  "end": "2026-12-31",
+  "external_actions": 0,
+  "independent_roster": true,
+  "new_stage_count": 2,
+  "old_stage_count": 1,
+  "open": 1,
+  "pages": {
+    "current": 1,
+    "previous": 1
+  },
+  "previous": "2026-11-06T18:00:00Z",
+  "resolved": 0,
+  "rows": {
+    "current": 4,
+    "previous": 4
+  },
+  "rule_changed": true,
+  "schema": "friday-finance/1",
+  "signed_at": null,
+  "start": "2026-10-01",
+  "state": "HOLD",
+  "synthetic": true,
+  "unit": "hundredths"
+}
