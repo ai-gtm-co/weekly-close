@@ -108,6 +108,23 @@ def save(path, output):
         stream.write(json.dumps(output, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
+def brief(output):
+    label = " / Fictional example" if output["mode"] == "example" else ""
+    lines = [output["state"] + "  " + output["owner"] + label]
+    facts = output.get("facts", {})
+    if "by_currency_minor" in facts:
+        def amount(value):
+            return f"{'-' if value < 0 else ''}{abs(value)//100:,}.{abs(value)%100:02d}"
+        for currency, values in sorted(facts["by_currency_minor"].items()):
+            lines.append(f"{currency}  Headline {amount(values['headline'])}  "
+                         f"Earlier rule {amount(values['movement_old'])}  "
+                         f"Rule change on current records {amount(values['rule_current'])}")
+        for currency, value in sorted(facts["open_minor"].items()):
+            lines.append(f"Unresolved {currency} {amount(value)}")
+    lines.extend((output["next"], "No external action or sign-off."))
+    return "\n".join(lines)
+
+
 def main():
     manifest = json.loads((ROOT / "workflow.json").read_bytes())
     cli = ArgumentParser(description=__doc__, allow_abbrev=False)
@@ -116,6 +133,7 @@ def main():
     modes.add_argument("--init", type=Path, help="Copy fictional input files to a new folder outside this project")
     modes.add_argument("--folder", type=Path, help="Review only the documented filenames in this folder")
     modes.add_argument("--describe", action="store_true", help="Print the operating contract as JSON")
+    cli.add_argument("--brief", action="store_true", help="Explain the movement and open items by currency.")
     cli.add_argument("--save", type=Path, help="Also save the decision to a new private .json file outside the project")
     for word in DEFAULTS:
         cli.add_argument("--" + word, help=manifest["parameters"][word])
@@ -166,7 +184,7 @@ def main():
         except (OSError, ValueError, RuntimeError):
             print("No usable receipt saved. Choose a new private .json file outside the project.", file=sys.stderr)
             return 2
-    print(json.dumps(output, indent=2, sort_keys=True, allow_nan=False))
+    print(brief(output) if options.brief else json.dumps(output, indent=2, sort_keys=True, allow_nan=False))
     return CODES[output["state"]]
 
 

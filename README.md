@@ -5,6 +5,12 @@
 
 **How much of this week’s pipeline change would survive last week’s rules?** Bring two CRM exports. Leave with a bridge for finance, a private queue for each owner and a record of what changed when a correction arrived.
 
+```sh
+python -I -B -S handoff.py --example --brief
+```
+
+**HOLD (3).** USD pipeline grew by $5,922.99. Keeping the earlier rule explains $4,122.99 of that change. A separate €75.19 item still needs an owner decision. Run locally with Python 3.12.
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your exports**](#use-your-own-data) &nbsp; · &nbsp; [Try the example](#try-the-friday-close) &nbsp; · &nbsp; [Read the operating guide](docs/friday.md) &nbsp; · &nbsp; [Inspect the calculation](cases/weekly/movement.py)
@@ -123,6 +129,6 @@ For a normalized sample, `python -I -B -S handoff.py --example` returns the same
 
 ## Scope and feedback
 
-All published records are fictional. The guided import is on main. The tagged `v0.3.0` edition retains its original commands. Read the [MIT license](LICENSE) and [safe use guide](SECURITY.md). See the [scope and exclusions](NOTICE.md).
+All published records are fictional. Version 0.4.0 includes the guided import and the weekly review book. Read the [MIT license](LICENSE) and [safe use guide](SECURITY.md). See the [scope and exclusions](NOTICE.md).
 
 [Search the handbook locally](Handbook.html) · [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
