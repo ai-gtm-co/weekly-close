@@ -1,0 +1,361 @@
+{
+  "schema": "inbound-history/1",
+  "fictional": true,
+  "scope": "S1",
+  "as_of": "2027-03-14T09:30:00Z",
+  "cases": [
+    {
+      "lead": "L1",
+      "account": "A1",
+      "opportunity": "O1",
+      "territory": "T1",
+      "minutes": 20,
+      "sla": 20
+    },
+    {
+      "lead": "L2",
+      "account": "A1",
+      "opportunity": "O2",
+      "territory": "T2",
+      "minutes": 20,
+      "sla": 25
+    },
+    {
+      "lead": "L3",
+      "account": "A3",
+      "opportunity": "O3",
+      "territory": "T1",
+      "minutes": 10,
+      "sla": 60
+    },
+    {
+      "lead": "L4",
+      "account": "A4",
+      "opportunity": "O4",
+      "territory": "T2",
+      "minutes": 10,
+      "sla": 55
+    },
+    {
+      "lead": "L5",
+      "account": "A5",
+      "opportunity": "O5",
+      "territory": "T2",
+      "minutes": 10,
+      "sla": 35
+    },
+    {
+      "lead": "L6",
+      "account": "A6",
+      "opportunity": "O6",
+      "territory": "T2",
+      "minutes": 10,
+      "sla": 35
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E1",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T06:30:00Z",
+      "recorded_at": "2027-03-14T06:30:00Z",
+      "leads": [
+        "L1"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E2",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T06:30:00Z",
+      "recorded_at": "2027-03-14T06:30:00Z",
+      "leads": [
+        "L2"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E4",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T06:34:00Z",
+      "recorded_at": "2027-03-14T06:34:00Z",
+      "leads": [
+        "L3"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E5",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T06:35:00Z",
+      "recorded_at": "2027-03-14T06:35:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E6",
+      "scope": "S1",
+      "event_type": "transfer",
+      "occurred_at": "2027-03-14T06:36:00Z",
+      "recorded_at": "2027-03-14T06:36:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E7",
+      "scope": "S1",
+      "event_type": "transfer",
+      "occurred_at": "2027-03-14T06:37:00Z",
+      "recorded_at": "2027-03-14T06:37:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E8",
+      "scope": "S1",
+      "event_type": "hold",
+      "occurred_at": "2027-03-14T06:38:00Z",
+      "recorded_at": "2027-03-14T06:38:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E9",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T06:39:00Z",
+      "recorded_at": "2027-03-14T06:39:00Z",
+      "leads": [
+        "L1"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E10",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T06:40:00Z",
+      "recorded_at": "2027-03-14T06:40:00Z",
+      "leads": [
+        "L3"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E11",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T06:50:00Z",
+      "recorded_at": "2027-03-14T06:50:00Z",
+      "leads": [
+        "L3"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E12",
+      "scope": "S1",
+      "event_type": "meeting",
+      "occurred_at": "2027-03-14T06:55:00Z",
+      "recorded_at": "2027-03-14T06:55:00Z",
+      "leads": [
+        "L1",
+        "L2"
+      ],
+      "queue": null,
+      "correction_of": null
+    },
+    {
+      "event_id": "E13",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T06:59:00Z",
+      "recorded_at": "2027-03-14T06:59:00Z",
+      "leads": [
+        "L1"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E14",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T07:00:00Z",
+      "recorded_at": "2027-03-14T07:00:00Z",
+      "leads": [
+        "L2"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E15",
+      "scope": "S1",
+      "event_type": "retract",
+      "occurred_at": "2027-03-14T07:01:00Z",
+      "recorded_at": "2027-03-14T07:01:00Z",
+      "leads": [
+        "L1",
+        "L2"
+      ],
+      "queue": null,
+      "correction_of": "E12"
+    },
+    {
+      "event_id": "E3",
+      "scope": "S1",
+      "event_type": "meeting",
+      "occurred_at": "2027-03-14T06:33:00Z",
+      "recorded_at": "2027-03-14T07:02:00Z",
+      "leads": [
+        "L1",
+        "L2"
+      ],
+      "queue": null,
+      "correction_of": null
+    },
+    {
+      "event_id": "E16",
+      "scope": "S1",
+      "event_type": "approval",
+      "occurred_at": "2027-03-14T07:05:00Z",
+      "recorded_at": "2027-03-14T07:05:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E17",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T07:05:00Z",
+      "recorded_at": "2027-03-14T07:05:00Z",
+      "leads": [
+        "L5"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E18",
+      "scope": "S1",
+      "event_type": "arrival",
+      "occurred_at": "2027-03-14T07:11:00Z",
+      "recorded_at": "2027-03-14T07:11:00Z",
+      "leads": [
+        "L6"
+      ],
+      "queue": "Q3",
+      "correction_of": null
+    },
+    {
+      "event_id": "E19",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T07:15:00Z",
+      "recorded_at": "2027-03-14T07:15:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E20",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T07:20:00Z",
+      "recorded_at": "2027-03-14T07:20:00Z",
+      "leads": [
+        "L2"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E21",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T07:20:00Z",
+      "recorded_at": "2027-03-14T07:20:00Z",
+      "leads": [
+        "L5"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E22",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T07:25:00Z",
+      "recorded_at": "2027-03-14T07:25:00Z",
+      "leads": [
+        "L4"
+      ],
+      "queue": "Q2",
+      "correction_of": null
+    },
+    {
+      "event_id": "E23",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T07:30:00Z",
+      "recorded_at": "2027-03-14T07:30:00Z",
+      "leads": [
+        "L5"
+      ],
+      "queue": "Q1",
+      "correction_of": null
+    },
+    {
+      "event_id": "E24",
+      "scope": "S1",
+      "event_type": "start",
+      "occurred_at": "2027-03-14T07:40:00Z",
+      "recorded_at": "2027-03-14T07:40:00Z",
+      "leads": [
+        "L6"
+      ],
+      "queue": "Q3",
+      "correction_of": null
+    },
+    {
+      "event_id": "E25",
+      "scope": "S1",
+      "event_type": "complete",
+      "occurred_at": "2027-03-14T07:50:00Z",
+      "recorded_at": "2027-03-14T07:50:00Z",
+      "leads": [
+        "L6"
+      ],
+      "queue": "Q3",
+      "correction_of": null
+    }
+  ]
+}
