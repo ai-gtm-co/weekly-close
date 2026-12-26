@@ -45,7 +45,19 @@ def main():
             flags = ["--reviewer", "finance", "--fingerprint", result["fingerprint"], "--at", signed]
             refused = command("sign", week, 2, *flags)
             require(refused.get("error") == "ACKNOWLEDGE_OPEN_ITEMS", "Review with open items")
+            stage = root / "staged"
+            advance = ["--from-week", str(week), "--current", str(root / "second/current.csv"),
+                       "--edition", "nov-20", "--revision", "book-2", "--cut", "2026-11-20T18:00:00Z",
+                       "--due", "2026-11-23T17:00:00Z"]
+            if name == "first":
+                require(command("next", stage, 4, *advance)["error"] == "REVIEW_LATEST_FIRST", "Unsigned")
             command("sign", week, 3, *flags, "--ack-open")
+            if name == "first":
+                require(command("next", stage, 0, *advance)["open"] == 1, "Carried items")
+                require(json.loads((stage / "friday.json").read_bytes()) ==
+                        json.loads((root / "second/friday.json").read_bytes()), "Closing basis")
+                require(issue[1] in (stage / "carryover.csv").read_text("utf8"), "Deadline")
+                require(command("check", stage, 4)["state"] == "EXPLORATORY", "No copied controls")
         amendment = root / "correction"
         result = command("run", amendment, 0)
         receipt = json.loads((amendment / "review/private/receipt.json").read_bytes())

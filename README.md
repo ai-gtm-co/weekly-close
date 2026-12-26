@@ -86,6 +86,8 @@ python -I -B -S friday.py run ../quarter/week-1
 
 Open `review/finance/close.html`. Check `review/private/dispatch.csv` before routing a single owner’s file. Keep the complete review private. If controls are absent you get an **exploratory preview** without a ledger entry or sign-off. Conflicting controls stop the comparison.
 
+**Coming back next Friday?** [Start from the last reviewed week](docs/friday.md#run-the-next-week) with one new export. Carry the closing rule, unresolved owners and original deadlines. Supply fresh controls before review.
+
 [Blank export header](docs/friday/export.csv) · [Control templates](docs/friday/control) · [Supported inputs and limits](docs/friday.md#check-the-fields) · [Corrections and carryover](docs/friday.md#run-the-next-week)
 
 ## Try the Friday close

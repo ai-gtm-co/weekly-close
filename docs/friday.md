@@ -136,6 +136,17 @@ A signed hold still exits 3. Run each line separately. The reviewer cannot be th
 
 ## Run the next week
 
+**Continue from one new export.** Use this shortcut when the reporting window, pipeline rules, column order and units are unchanged. After reviewing the fictional first week, run this before recording the second close. Choose a new sibling folder for the result.
+
+~~~sh
+python -I -B -S friday.py next ../friday-lab/draft --from-week ../friday-lab/first --current ../friday-lab/second/current.csv --edition nov-20 --revision book-2 --cut 2026-11-20T18:00:00Z --due 2026-11-23T17:00:00Z
+python -I -B -S friday.py check ../friday-lab/draft
+~~~
+
+The command checks the last review and the prior closing export. Supply --opening with that exact file if you kept it elsewhere. It carries the closing rule into the new opening rule, saves both snapshots in the new folder and lists each open issue with its original owner and deadline in carryover.csv. A new due date applies to newly opened questions. This step never signs or amends a close.
+
+Check the new plan and supply fresh control evidence. Until then, check reports EXPLORATORY and exits 4. Use a single folder for the actual new edition. For changed stage meanings, scope or layout, take the guided path below. A new reporting window needs its own book.
+
 Start another private week under the same parent. Choose **Next week** in the mapper and select the prior `review/private/friday.json`. The last cut and closing rule become the next opening basis. Confirm both new files. Review any new stage labels and revise the map key if a field, header or convention changed. The ledger compares the normalized opening rows with the prior closing rows. The previous edition must be reviewed before a new week.
 
 The fictional second cut transfers the same issue to territory operations. The deadline remains 16 November at 17:00 UTC. A current owner or steward can transfer with a new owner and proof. A decline keeps the old owner. Only the steward can resolve with proof. A new export alone never closes an existing question.

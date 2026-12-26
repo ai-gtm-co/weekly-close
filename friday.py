@@ -1,5 +1,6 @@
 """Turn two read-only pipeline exports into a local finance brief and private owner queues."""
 import argparse
+from hashlib import sha256
 import csv
 import json
 import os
@@ -15,7 +16,7 @@ sys.path.insert(0, str(HOME))
 from cases.weekly.bridge import need
 from cases.weekly.finance import finance
 from cases.weekly.history import record, sign
-from cases.weekly.intake import SIDES, controls, inspect, normalize, plan, roster_issues
+from cases.weekly.intake import SIDES, write_csv, write_json, controls, inspect, normalize, plan, roster_issues
 from cases.weekly.movement import Incomplete, evidence, key, parse, verified
 from cases.weekly.pack import preview, prior_book, private_pack, verify_pack
 from cases.weekly.rehearsal import sample, templates
@@ -122,9 +123,69 @@ def review(args, folder):
     return result(report, manifest["rows"], "reviewed/close.html")
 
 
+def next_week(args, folder):
+    """Reuse the last reviewed close without duplicating its controls or resolving its open work."""
+    fresh(folder)
+    old = outside(args.from_week)
+    need(old.is_dir() and old.parent == folder.parent, "USE_SAME_BOOK")
+    db = book_path(old)
+    verified(db.is_file(), "MISSING_BOOK")
+    pair = prior_book(db, None)
+    verified(pair and pair[1]["signoff"], "REVIEW_LATEST_FIRST")
+    prior, report = pair
+    root = outside(old / "review")
+    private = outside(root / "private")
+    manifest = parse(outside(private / "manifest.json"))
+    verified(manifest["fingerprint"] == report["fingerprint"] and
+             manifest["edition"] == report["edition"], "USE_LATEST_EDITION")
+    verify_pack(root, manifest, prior, report)
+    config = plan(outside(private / "friday.json"))
+    before = prior["policy"]
+    verified(config["policy"] == before and config["snapshots"] == manifest["snapshots"], "CHECK_PRIOR_PLAN")
+    need(args.edition != before["edition"] and args.revision != before["revision"], "USE_NEW_REVISION")
+    opening = outside(args.opening or old / "current.csv")
+    closing = outside(args.current)
+    need(not os.path.samefile(opening, closing), "TWO_EXPORT_FILES")
+    config["profile"]["headers"]["previous"] = config["profile"]["headers"]["current"]
+    config["policy"] = dict(before, edition=args.edition, revision=args.revision,
+                            follows=before["edition"], previous=before["current"], old=before["new"],
+                            current=args.cut, due=args.due, restates=None, reason=None)
+    with TemporaryDirectory(dir=folder.parent) as tmp:
+        stage = Path(tmp) / "week"
+        stage.mkdir(mode=0o700)
+        paths = {}
+        for side, source in (("previous", opening), ("current", closing)):
+            need(source.is_file(), "REGULAR_EXPORT")
+            with source.open("rb") as f:
+                raw = f.read(32 * 1024**2 + 1)
+            need(len(raw) <= 32 * 1024**2, "EXPORT_SIZE")
+            value = sha256(raw).hexdigest()
+            if side == "previous":
+                verified(value == manifest["snapshots"]["current"], "OPENING_BYTES_CHANGED")
+            config["snapshots"][side] = value
+            paths[side] = stage / (side + ".csv")
+            paths[side].write_bytes(raw)
+        write_json(stage / "friday.json", config)
+        normalized, _, stats, issues = inspect(paths, plan(stage / "friday.json"))
+        if issues:
+            return 2, dict(state="INVALID", error="CHECK_RECORDS", rows=stats, issues=issues,
+                           next="Review new labels or formats with Start.html. No week was created.")
+        verified(normalized["previous"] == prior["current"], "PRIOR_CUT_DRIFT_USE_RESTATEMENT")
+        write_csv(stage / "carryover.csv", "issue deal owner due",
+                  [(row["id"], row["deal"], row["owner"], row["due"]) for row in report["open"]])
+        latest = prior_book(db, None)
+        verified(latest and latest[1]["fingerprint"] == report["fingerprint"], "USE_LATEST_EDITION")
+        stage.rename(fresh(folder))
+    return 0, dict(state="STAGED", edition=args.edition, follows=before["edition"],
+                   open=len(report["open"]), rows=stats, output="carryover.csv",
+                   next="Review the carried policy and deadlines. Supply fresh independent controls and run check.")
+
+
 def perform(args):
     folder = outside(args.folder)
     need(folder.parent.is_dir() and folder.parent != folder, "PRIVATE_PARENT_FOLDER")
+    if args.command == "next":
+        return next_week(args, folder)
     if args.command in ("demo", "templates"):
         fresh(folder).mkdir(mode=0o700)
         if args.command == "demo":
@@ -158,6 +219,7 @@ def main():
     actions = parser.add_subparsers(dest="command", required=True)
     for command, help_text in (
         ("demo", "Prepare three fictional weeks in a new private book folder."),
+        ("next", "Stage a fresh week from the latest reviewed close and one new export."),
         ("templates", "Make a blank control pack inside a new private week."),
         ("check", "Validate exports and coverage without appending a close."),
         ("run", "Write a new review, or a separate exploratory brief without controls."),
@@ -169,6 +231,12 @@ def main():
         if command in ("check", "run"):
             for side in SIDES:
                 sub.add_argument("--" + side, type=Path, help="Read-only export, defaults to " + side + ".csv")
+        if command == "next":
+            sub.add_argument("--from-week", type=Path, required=True, help="Most recently reviewed sibling week.")
+            sub.add_argument("--opening", type=Path, help="Previous closing export if stored elsewhere.")
+            sub.add_argument("--current", type=Path, required=True, help="Fresh export in the same layout.")
+            for field in ("edition", "revision", "cut", "due"):
+                sub.add_argument("--" + field, required=True, help="New key or UTC time for " + field)
         if command == "sign":
             sub.add_argument("--reviewer", required=True, help="Independent reviewer key")
             sub.add_argument("--fingerprint", required=True, help="Exact reviewed edition fingerprint")
