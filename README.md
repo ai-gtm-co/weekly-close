@@ -121,6 +121,6 @@ For a normalized sample, `python -I -B -S handoff.py --example` returns the same
 
 ## Scope and feedback
 
-All published records are fictional. The guided import is on main. The tagged `v0.3.0` edition retains its original commands. Read the [rights notice](LICENSE) and [safe use guide](SECURITY.md). This project has no project-wide open-source license.
+All published records are fictional. The guided import is on main. The tagged `v0.3.0` edition retains its original commands. Read the [MIT license](LICENSE) and [safe use guide](SECURITY.md). See the [scope and exclusions](NOTICE.md).
 
 [Search the handbook locally](Handbook.html) · [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
