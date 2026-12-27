@@ -11,6 +11,12 @@ python -I -B -S handoff.py --example --brief
 
 **HOLD (3).** USD pipeline grew by $5,922.99. Keeping the earlier rule explains $4,122.99 of that change. A separate €75.19 item still needs an owner decision. Run locally with Python 3.12.
 
+**Try with a coding agent**
+
+> Explain the weekly change under each reporting rule. Keep currencies separate, reconcile the opening and closing amounts and give me a private list of records whose disappearance still needs an explanation.
+
+With two raw exports, [inspect changes by deal](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/week.md) before preparing the controlled close. With just one, [prepare the pipeline call](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/pipeline-call.md).
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your exports**](#use-your-own-data) &nbsp; · &nbsp; [Try the example](#try-the-friday-close) &nbsp; · &nbsp; [Read the operating guide](docs/friday.md) &nbsp; · &nbsp; [Inspect the calculation](cases/weekly/movement.py)
