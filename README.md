@@ -68,6 +68,8 @@ python -I -B -S agent.py run ../packets/weekly-close --expect ../weekly-close-re
 
 For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `weekly-close/` are `control.json`, `current.csv`, `policy.json`, `previous.csv`.
 
+Have a retained three-CRM reconciliation? [Check the current roster, amounts and currencies](docs/crm-cut.md) against the controlled packet. Missing movement evidence still keeps the close on hold.
+
 <details>
 <summary>Open this review in Revenue desk</summary>
 

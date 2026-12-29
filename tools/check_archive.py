@@ -56,6 +56,7 @@ def verify(folder):
         changed = read(folder / "docs/changed-decision.json")
         assert json.loads(call(folder, ENTRY + ["--folder", packet, *params], EXITS[changed["state"]])) == changed
     call(folder, PY + ["try_friday.py"])
+    call(folder, PY + ["check_crm_cut.py"])
     print(spec["workflow"], expected["state"], changed["state"], "archive verified")
 
 

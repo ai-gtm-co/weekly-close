@@ -1,0 +1,121 @@
+{
+  "active": 2,
+  "as_of": "2026-11-03T12:00:00Z",
+  "authority": "none",
+  "certified": true,
+  "control_sha256": "cad11160bdcf2166309e2c0e423e370a6973cac619dc829ae895bd8cb3d23174",
+  "deleted": 1,
+  "evidence": {
+    "hubspot": {
+      "mapping_sha256": "32405dcd961461af32620d9978a11a7b3d926fbbc52e1a6fde905378af1fdd4b",
+      "page_sha256": [
+        "271bd5b7f4029034485070b3f3c1cee15837eb21339c25bc5059fb75bb6af927",
+        "ada3cf5b2a4b9e21e2fa7a2220fb01b8094c62ae86eb0b5451efc0c4620d323d"
+      ],
+      "population_sha256": "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22",
+      "positions": {
+        "deal-5f21310c52bb98646359db16": {
+          "page": 2,
+          "row": 1,
+          "sha256": "0b5997e08b40c927f7457bcf3c9cb85013663b9dd148163129483902a3384f8c"
+        },
+        "deal-74cb10c0ca77589edea49af5": {
+          "page": 1,
+          "row": 2,
+          "sha256": "4f3270045a211c5a357e5c1150ee2a9d48cb8e283e874a699e9359ff909ecccc"
+        },
+        "deal-bf1a440afb97d609054848e8": {
+          "page": 1,
+          "row": 1,
+          "sha256": "3bb923f0123f473082a0ef8a480fc76dd88a4d9deb346c75d2539e99fd403adb"
+        }
+      },
+      "profile": "hubspot-deal/1",
+      "source_sha256": "53b6aab32cfa2b606e47fc65f17a58df61b398f666d267a010b6bc150ae0650a"
+    },
+    "salesforce": {
+      "mapping_sha256": "2dac543011f1ec19acd1f7d48ecdaf05a07a18b87ee690ba7cacb4bfd44e6819",
+      "page_sha256": [
+        "5447db36b263b34dae247525235327bf1eb20f9eae47b8dab5152d2d92c5bfcf",
+        "af2a266fc00d9e6decfc05e3a1534d5b9c4936d97db6b9c1edf716013a633e10",
+        "980466174a4cfc56c7593282a814f98fe9bb622d4723176a6b4c73b35d119471"
+      ],
+      "population_sha256": "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22",
+      "positions": {
+        "deal-5f21310c52bb98646359db16": {
+          "page": 2,
+          "row": 1,
+          "sha256": "05ad4e238fad1dd7ce08c783ad9cf56f814c9a2f303e96de46daa2419b323faa"
+        },
+        "deal-74cb10c0ca77589edea49af5": {
+          "page": 1,
+          "row": 1,
+          "sha256": "5014d8994a3fc7acfc123537280f76b1c0d4a9d33050deb6373adff3bf83f187"
+        },
+        "deal-bf1a440afb97d609054848e8": {
+          "page": 3,
+          "row": 1,
+          "sha256": "eff298469dda638eb7bdbf51da08046f3d6d9f3ac35a9b7a107689ae75a1e8cd"
+        }
+      },
+      "profile": "salesforce-opportunity/1",
+      "source_sha256": "2a68dcfd61fb3b3cc1bf61a446e498e0069a1b2e84d13016951f4aa551c6b44f"
+    },
+    "zoho": {
+      "mapping_sha256": "9e03e6317da099c9d23285311d8b38ed648189be522d8702c5a4bbe24299bddc",
+      "page_sha256": [
+        "c575dfbba96d721fc614757a2d91bd66e2a75144f1bcdb20aa834461f46b4897"
+      ],
+      "population_sha256": "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22",
+      "positions": {
+        "deal-5f21310c52bb98646359db16": {
+          "page": 1,
+          "row": 3,
+          "sha256": "e862bb987e44b92b2d622944d62c7fe7473375eeafedeabff9de867877a2804f"
+        },
+        "deal-74cb10c0ca77589edea49af5": {
+          "page": 1,
+          "row": 1,
+          "sha256": "78a1322a91d484063cd8da8f36179ad350923eca5e60b001ed15b9060363e2c0"
+        },
+        "deal-bf1a440afb97d609054848e8": {
+          "page": 1,
+          "row": 2,
+          "sha256": "3f6c4bf1d191ac8ca8a8694de2cf178ac87be59413f6208b122880565cb8c6ed"
+        }
+      },
+      "profile": "zoho-deal/1",
+      "source_sha256": "23d8236292e6bdb4232bcc06322b38a65b05539b441184a0464acfe7b1794486"
+    }
+  },
+  "external_actions": 0,
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": {
+    "deal-5f21310c52bb98646359db16": {
+      "deleted": true,
+      "effective_at": "2026-11-03T00:15:00Z",
+      "observed_at": "2026-11-03T00:20:00Z"
+    },
+    "deal-74cb10c0ca77589edea49af5": {
+      "amount_minor": 1250000,
+      "currency": "USD",
+      "deal_owner": "seller-fa344959770a94ba353ca3ff",
+      "deleted": false,
+      "effective_at": "2026-11-03T12:00:00Z",
+      "observed_at": "2026-11-04T12:00:00Z"
+    },
+    "deal-bf1a440afb97d609054848e8": {
+      "amount_minor": 800000,
+      "currency": "EUR",
+      "deal_owner": "seller-5d3cdd3f071509f84e2e94c0",
+      "deleted": false,
+      "effective_at": "2026-11-01T05:30:00Z",
+      "observed_at": "2026-11-01T06:30:00Z"
+    }
+  },
+  "population_sha256": "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22",
+  "schema": "deal-reconciliation/2",
+  "scope": "a6073c223c9b8b794aee000ddc19b30f716d587f726aec0cfa73e21dab64dde0",
+  "sha256": "5a54f252f36da71d0110873b07214a566bba2747fe0c0998e6abf17577160eac",
+  "state": "REVIEW"
+}
